@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gupta Sandwich & Snacks Corner | Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" />
+        <span>🟢 Pure Veg • Nerul, Kharghar & Ulwe</span>
+      </a>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="menu.html">Order Menu</a>
+      <a href="physical-menu.html">Menu Card (PDF)</a>
+      <a href="contact.html">Outlets & Contact</a>
+    </nav>
+  </header>
 
+  <div class="loc-strip">
+    <div class="loc-strip-inner">
+      <span class="loc-label">📍 Choose Location:</span>
+      <div class="loc-pills">
+        <button class="loc-pill" data-branch="nerul" onclick="setBranch('nerul')">Nerul</button>
+        <button class="loc-pill" data-branch="kharghar" onclick="setBranch('kharghar')">Kharghar</button>
+        <button class="loc-pill" data-branch="ulwe" onclick="setBranch('ulwe')">Ulwe</button>
+      </div>
+      <span id="active-branch-text" style="font-size:11px; color:#ccc;"></span>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Gupta Sandwich & Snacks Corner</h2>
+      <p>Select Nerul, Kharghar, or Ulwe, pick your items, and send your order straight to WhatsApp.</p>
+      <div class="btn-group">
+        <a href="menu.html" class="btn-primary">🥪 Order From Menu</a>
+        <a href="physical-menu.html" class="btn-outline">📄 View Original Menu PDF</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">⭐ Popular Picks</h2>
+    <div class="grid" id="featured-grid"></div>
+
+    <h2 class="section-title" style="margin-top:28px;">📸 Food Gallery</h2>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </main>
+
+  <div class="cart-bar" id="cart-bar">
+    <div class="cart-summary">
+      <span id="cart-count">0 Items</span>
+      <strong id="cart-total">₹0</strong>
+    </div>
+    <button class="wa-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp →</button>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function renderCurrentPageMenu() {
+      const list = getActiveMenu();
+      const picks = list.filter(i => i.featured);
+      document.getElementById("featured-grid").innerHTML = (picks.length ? picks : list.slice(0, 6)).map(createCardHTML).join("");
+    }
+    function onBranchChanged() {
+      renderCurrentPageMenu();
+    }
+    document.getElementById("gallery-grid").innerHTML = GALLERY_PHOTOS.map(p =>
+      `<div class="gallery-card"><img src="${p.src}" alt="${p.label}" loading="lazy" /><span>${p.label}</span></div>`
+    ).join("");
+    renderCurrentPageMenu();
+  </script>
+</body>
+</html>
