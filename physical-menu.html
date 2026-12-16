@@ -3,46 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menu Card (PDF) | Gupta Sandwich & Snacks Corner</title>
+  <title>Menu PDF | Gupta Sandwich & Snacks Corner</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="top-bar">
-      <a href="index.html" class="brand">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" />
-        <span>🟢 Pure Veg • Nerul, Kharghar & Ulwe</span>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="brand-badge" />
+        <div class="brand-title">
+          <strong>Gupta Sandwich & Snacks</strong>
+          <span>Pure Veg • Navi Mumbai</span>
+        </div>
       </a>
+      <nav class="nav-links">
+        <a href="index.html">Welcome</a>
+        <a href="menu.html">Location & Menu</a>
+        <a href="physical-menu.html" class="active">Menu PDF</a>
+        <a href="contact.html">Outlets</a>
+        <a href="menu.html" class="nav-cta">Order Now →</a>
+      </nav>
     </div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="menu.html">Order Menu</a>
-      <a href="physical-menu.html" class="active">Menu Card (PDF)</a>
-      <a href="contact.html">Outlets & Contact</a>
-    </nav>
   </header>
 
-  <div class="loc-strip">
-    <div class="loc-strip-inner">
-      <span class="loc-label">📍 Choose Location:</span>
+  <main class="container">
+    <section class="location-panel">
+      <div class="location-panel-text">
+        <h2>Select Outlet PDF</h2>
+        <p id="active-branch-label">Selected: Nerul (Nerul & Kharghar Menu)</p>
+      </div>
       <div class="loc-pills">
         <button class="loc-pill" data-branch="nerul" onclick="setBranch('nerul')">Nerul</button>
         <button class="loc-pill" data-branch="kharghar" onclick="setBranch('kharghar')">Kharghar</button>
         <button class="loc-pill" data-branch="ulwe" onclick="setBranch('ulwe')">Ulwe</button>
       </div>
-      <span id="active-branch-text" style="font-size:11px; color:#ccc;"></span>
-    </div>
-  </div>
+    </section>
 
-  <main class="container">
-    <div class="pdf-box">
-      <h2 class="section-title" id="pdf-heading">Official Menu Card</h2>
-      <p style="font-size:13px; color:#666; margin-bottom:14px;">View or open the official PDF menu for your selected outlet.</p>
-      <div class="btn-group">
-        <a id="pdf-open-link" href="assets/menu-kharghar.pdf" target="_blank" class="btn-primary" style="background:var(--primary); color:#fff;">🔍 Open Full Menu PDF</a>
-        <a href="menu.html" class="btn-outline" style="color:var(--primary); border-color:var(--primary);">🥪 Go to Order Menu</a>
+    <div class="pdf-card">
+      <h2 class="section-title" id="pdf-title">Official Menu Card</h2>
+      <p style="font-size:13px; color:#64646e; margin-top:4px;">
+        If the preview below is blank on your browser or phone, tap <strong>Open Full Menu PDF</strong> to view it directly.
+      </p>
+      <div class="pdf-actions">
+        <a id="pdf-open-btn" href="assets/menu-kharghar.pdf" target="_blank" rel="noopener" class="btn-amber">📄 Open Full Menu PDF</a>
+        <a id="pdf-download-btn" href="assets/menu-kharghar.pdf" download class="btn-dark-glass" style="color:#18181b; background:#fff; border-color:#d4d4d8;">⬇ Download PDF</a>
       </div>
-      <iframe id="pdf-viewer" class="pdf-frame" src="assets/menu-kharghar.pdf" title="Official Menu PDF"></iframe>
+      <iframe id="pdf-frame" class="pdf-frame" src="assets/menu-kharghar.pdf" title="Menu Card PDF"></iframe>
     </div>
   </main>
 
@@ -56,16 +62,17 @@
 
   <script src="app.js"></script>
   <script>
-    function syncPdfView() {
+    function syncPdf() {
       const branch = BRANCHES[selectedBranch];
-      document.getElementById("pdf-heading").innerText = `Official Menu Card — ${branch.name}`;
-      document.getElementById("pdf-open-link").href = branch.pdfFile;
-      document.getElementById("pdf-viewer").src = branch.pdfFile;
+      document.getElementById("pdf-title").innerText = `Official Menu Card — ${branch.name}`;
+      document.getElementById("pdf-open-btn").href = branch.pdfFile;
+      document.getElementById("pdf-download-btn").href = branch.pdfFile;
+      document.getElementById("pdf-frame").src = branch.pdfFile;
     }
     function onBranchChanged() {
-      syncPdfView();
+      syncPdf();
     }
-    syncPdfView();
+    syncPdf();
   </script>
 </body>
 </html>
