@@ -1,1 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Menu | Gupta Sandwich & Snacks Corner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" />
+        <span>🟢 Pure Veg • Nerul, Kharghar & Ulwe</span>
+      </a>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="active">Order Menu</a>
+      <a href="physical-menu.html">Menu Card (PDF)</a>
+      <a href="contact.html">Outlets & Contact</a>
+    </nav>
+  </header>
 
+  <div class="loc-strip">
+    <div class="loc-strip-inner">
+      <span class="loc-label">📍 Choose Location:</span>
+      <div class="loc-pills">
+        <button class="loc-pill" data-branch="nerul" onclick="setBranch('nerul')">Nerul</button>
+        <button class="loc-pill" data-branch="kharghar" onclick="setBranch('kharghar')">Kharghar</button>
+        <button class="loc-pill" data-branch="ulwe" onclick="setBranch('ulwe')">Ulwe</button>
+      </div>
+      <span id="active-branch-text" style="font-size:11px; color:#ccc;"></span>
+    </div>
+  </div>
+
+  <main class="container">
+    <h2 class="section-title">🥪 Full Menu</h2>
+    <div class="tabs" id="cat-tabs"></div>
+    <div class="grid" id="menu-grid"></div>
+  </main>
+
+  <div class="cart-bar" id="cart-bar">
+    <div class="cart-summary">
+      <span id="cart-count">0 Items</span>
+      <strong id="cart-total">₹0</strong>
+    </div>
+    <button class="wa-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp →</button>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const TAB_SETS = {
+      nerul_kharghar: [
+        { key: "all", label: "All Items" },
+        { key: "sandwiches", label: "Sandwiches" },
+        { key: "grilled", label: "Grilled Sandwiches" },
+        { key: "pizza-panini", label: "Pizza & Panini" },
+        { key: "chaat-bread", label: "Chaat & Garlic Bread" },
+        { key: "drinks", label: "Mocktails & Juices" },
+        { key: "shakes-desserts", label: "Shakes, Boba & Brownies" },
+        { key: "addons", label: "Add Ons" }
+      ],
+      ulwe: [
+        { key: "all", label: "All Items" },
+        { key: "sandwiches", label: "Sandwiches" },
+        { key: "grilled", label: "Grilled Sandwiches" },
+        { key: "pizza-panini", label: "Pizza & Panini" },
+        { key: "snacks-chaat", label: "Chaat, Fries, Maggi, Pasta & Buns" },
+        { key: "drinks", label: "Mocktails, Tea, Coffee & Shakes" }
+      ]
+    };
+
+    let currentCat = "all";
+
+    function renderTabs() {
+      const group = BRANCHES[selectedBranch].menuGroup;
+      const tabs = TAB_SETS[group] || [{ key: "all", label: "All Items" }];
+      if (!tabs.some(t => t.key === currentCat)) currentCat = "all";
+      document.getElementById("cat-tabs").innerHTML = tabs.map(t =>
+        `<button class="tab ${t.key === currentCat ? "active" : ""}" onclick="selectCat('${t.key}')">${t.label}</button>`
+      ).join("");
+    }
+
+    function selectCat(cat) {
+      currentCat = cat;
+      renderTabs();
+      renderCurrentPageMenu();
+    }
+
+    function renderCurrentPageMenu() {
+      const list = getActiveMenu();
+      const filtered = currentCat === "all" ? list : list.filter(i => i.cat === currentCat);
+      document.getElementById("menu-grid").innerHTML = filtered.map(createCardHTML).join("");
+    }
+
+    function onBranchChanged() {
+      renderTabs();
+      renderCurrentPageMenu();
+    }
+
+    renderTabs();
+    renderCurrentPageMenu();
+  </script>
+</body>
+</html>
