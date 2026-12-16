@@ -25,18 +25,19 @@ const BRANCHES = {
   }
 };
 
+// Tip: Add `img: "assets/dish-01.jpg"` to any item below once you confirm which photo matches that dish.
 const MENUS_BY_GROUP = {
   nerul_kharghar: [
-    { id: "nk-001", name: "Veg Toast Sandwich", cat: "sandwiches", price: 65, featured: true },
+    { id: "nk-001", name: "Veg Toast Sandwich", cat: "sandwiches", price: 65, featured: true, img: "assets/dish-01.jpg" },
     { id: "nk-002", name: "Veg Sada Sandwich", cat: "sandwiches", price: 60 },
-    { id: "nk-003", name: "Masala Toast Sandwich", cat: "sandwiches", price: 80, featured: true },
+    { id: "nk-003", name: "Masala Toast Sandwich", cat: "sandwiches", price: 80, featured: true, img: "assets/dish-02.jpg" },
     { id: "nk-004", name: "Chocolate Toast Sandwich", cat: "sandwiches", price: 80 },
     { id: "nk-005", name: "Diet Toast Sandwich", cat: "sandwiches", price: 70 },
     { id: "nk-006", name: "Diet Paneer Toast Sandwich", cat: "sandwiches", price: 90 },
     { id: "nk-007", name: "Mayonnaise Toast Sandwich", cat: "sandwiches", price: 90 },
     { id: "nk-008", name: "Mayonnaise Cheese Toast Sandwich", cat: "sandwiches", price: 110 },
     { id: "nk-009", name: "Masala Cheese Toast Sandwich", cat: "sandwiches", price: 110 },
-    { id: "nk-010", name: "Chilli Cheese Toast Sandwich", cat: "sandwiches", price: 110, featured: true },
+    { id: "nk-010", name: "Chilli Cheese Toast Sandwich", cat: "sandwiches", price: 110, featured: true, img: "assets/dish-03.jpg" },
     { id: "nk-011", name: "Open Chilli Cheese Toast Sandwich", cat: "sandwiches", price: 110 },
     { id: "nk-012", name: "Corn Toast Sandwich", cat: "sandwiches", price: 90 },
     { id: "nk-013", name: "Corn Cheese Toast Sandwich", cat: "sandwiches", price: 110 },
@@ -49,7 +50,7 @@ const MENUS_BY_GROUP = {
     { id: "nk-020", name: "Only Cheese Butter Toast Sandwich", cat: "sandwiches", price: 90 },
     { id: "nk-021", name: "Veg Sada Cheese Sandwich", cat: "sandwiches", price: 80 },
     { id: "nk-022", name: "Veg Cheese Toast Sandwich", cat: "sandwiches", price: 85 },
-    { id: "nk-023", name: "Veg Cheese Grilled Sandwich", cat: "grilled", price: 170, featured: true },
+    { id: "nk-023", name: "Veg Cheese Grilled Sandwich", cat: "grilled", price: 170, featured: true, img: "assets/dish-04.jpg" },
     { id: "nk-024", name: "Veg Mayo Cheese Grilled Sandwich", cat: "grilled", price: 180 },
     { id: "nk-025", name: "Chilli Cheese Grill Sandwich B", cat: "grilled", price: 180 },
     { id: "nk-026", name: "Veg Masala Cheese Grilled Sandwich", cat: "grilled", price: 180 },
@@ -144,7 +145,7 @@ const MENUS_BY_GROUP = {
     { id: "nk-115", name: "Chikoo Milkshake", cat: "shakes-desserts", price: 150 },
     { id: "nk-116", name: "Chikoo Chocolate Milkshake", cat: "shakes-desserts", price: 170 },
     { id: "nk-117", name: "Rose Milkshake", cat: "shakes-desserts", price: 150 },
-    { id: "nk-118", name: "Cold Coffee", cat: "shakes-desserts", price: 150, featured: true },
+    { id: "nk-118", name: "Cold Coffee", cat: "shakes-desserts", price: 150, featured: true, img: "assets/dish-05.jpg" },
     { id: "nk-119", name: "Chocolate Milkshake", cat: "shakes-desserts", price: 150 },
     { id: "nk-120", name: "Oreo Milkshake", cat: "shakes-desserts", price: 150 },
     { id: "nk-121", name: "Coconut Milkshake", cat: "shakes-desserts", price: 170 },
@@ -164,9 +165,9 @@ const MENUS_BY_GROUP = {
     { id: "nk-135", name: "Molten Choco Lava Brownie", cat: "shakes-desserts", price: 90 }
   ],
   ulwe: [
-    { id: "u-001", name: "Veg Toast Sandwich", cat: "sandwiches", price: 80, featured: true },
+    { id: "u-001", name: "Veg Toast Sandwich", cat: "sandwiches", price: 80, featured: true, img: "assets/dish-01.jpg" },
     { id: "u-002", name: "Veg Sada Sandwich", cat: "sandwiches", price: 70 },
-    { id: "u-003", name: "Masala Toast Sandwich", cat: "sandwiches", price: 90, featured: true },
+    { id: "u-003", name: "Masala Toast Sandwich", cat: "sandwiches", price: 90, featured: true, img: "assets/dish-02.jpg" },
     { id: "u-004", name: "Chocolate Toast Sandwich", cat: "sandwiches", price: 90 },
     { id: "u-005", name: "Diet Toast Sandwich", cat: "sandwiches", price: 80 },
     { id: "u-006", name: "Diet Paneer Toast Sandwich", cat: "sandwiches", price: 100 },
@@ -186,7 +187,7 @@ const MENUS_BY_GROUP = {
     { id: "u-020", name: "Only Cheese Butter Toast Sandwich", cat: "sandwiches", price: 100 },
     { id: "u-021", name: "Veg Sada Cheese Sandwich", cat: "sandwiches", price: 90 },
     { id: "u-022", name: "Veg Cheese Toast Sandwich", cat: "sandwiches", price: 100 },
-    { id: "u-023", name: "Veg Cheese Grilled Sandwich", cat: "grilled", price: 190, featured: true },
+    { id: "u-023", name: "Veg Cheese Grilled Sandwich", cat: "grilled", price: 190, featured: true, img: "assets/dish-04.jpg" },
     { id: "u-024", name: "Veg Mayo Cheese Grilled Sandwich", cat: "grilled", price: 200 },
     { id: "u-025", name: "Chilli Cheese Grilled Sandwich", cat: "grilled", price: 200 },
     { id: "u-026", name: "Veg Masala Cheese Grilled Sandwich", cat: "grilled", price: 200 },
@@ -253,7 +254,7 @@ const MENUS_BY_GROUP = {
     { id: "u-087", name: "Paneer Cheese Garlic Bread", cat: "snacks-chaat", price: 190 },
     { id: "u-088", name: "Pizza Style Garlic Bread", cat: "snacks-chaat", price: 190 },
     { id: "u-089", name: "Salted Fries", cat: "snacks-chaat", price: 150 },
-    { id: "u-090", name: "Peri Peri Fries", cat: "snacks-chaat", price: 170, featured: true },
+    { id: "u-090", name: "Peri Peri Fries", cat: "snacks-chaat", price: 170, featured: true, img: "assets/dish-06.jpg" },
     { id: "u-091", name: "Chessy Fries", cat: "snacks-chaat", price: 250 },
     { id: "u-092", name: "Peri Peri Cheesey Fries", cat: "snacks-chaat", price: 200 },
     { id: "u-093", name: "Banana Fries (Jain)", cat: "snacks-chaat", price: 200 },
@@ -303,7 +304,7 @@ const MENUS_BY_GROUP = {
     { id: "u-137", name: "Chikoo Milkshake", cat: "drinks", price: 170 },
     { id: "u-138", name: "Chikoo Chocolate Milkshake", cat: "drinks", price: 190 },
     { id: "u-139", name: "Rose Milkshake", cat: "drinks", price: 170 },
-    { id: "u-140", name: "Cold Coffee", cat: "drinks", price: 170, featured: true },
+    { id: "u-140", name: "Cold Coffee", cat: "drinks", price: 170, featured: true, img: "assets/dish-05.jpg" },
     { id: "u-141", name: "Chocolate Milkshake", cat: "drinks", price: 170 },
     { id: "u-142", name: "Oreo Milkshake", cat: "drinks", price: 170 },
     { id: "u-143", name: "Blueberry Boba", cat: "drinks", price: 230 },
@@ -355,10 +356,10 @@ function updateBranchUI() {
     btn.classList.toggle("active", btn.dataset.branch === selectedBranch);
   });
   const branch = BRANCHES[selectedBranch];
-  const el = document.getElementById("active-branch-text");
-  if (el) {
-    const menuType = branch.menuGroup === "ulwe" ? "Ulwe Menu" : "Nerul & Kharghar Menu";
-    el.innerText = `Outlet: ${branch.name} (${menuType})`;
+  const label = document.getElementById("active-branch-label");
+  if (label) {
+    const modeText = branch.menuGroup === "ulwe" ? "Ulwe Menu" : "Nerul & Kharghar Menu";
+    label.innerText = `Selected: ${branch.name} (${modeText})`;
   }
 }
 
@@ -379,11 +380,19 @@ function createCardHTML(item) {
          <span>${qty}</span>
          <button onclick="updateQty('${item.id}', 1)">+</button>
        </div>`;
+
+  const imgHTML = item.img
+    ? `<img class="dish-thumb" src="${item.img}" alt="${item.name}" loading="lazy" />`
+    : "";
+
   return `
     <div class="card">
-      <div>
-        <h3>${item.name}</h3>
-        <p>Freshly prepared at ${BRANCHES[selectedBranch].name}</p>
+      <div class="card-top">
+        ${imgHTML}
+        <div>
+          <h3><span class="veg-dot" title="Pure Veg"></span>${item.name}</h3>
+          <p>Fresh at ${BRANCHES[selectedBranch].name}</p>
+        </div>
       </div>
       <div class="card-footer">
         <span class="price">₹${item.price}</span>
