@@ -3,39 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Menu | Gupta Sandwich & Snacks Corner</title>
+  <title>Choose Location & Menu | Gupta Sandwich & Snacks Corner</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="top-bar">
-      <a href="index.html" class="brand">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" />
-        <span>🟢 Pure Veg • Nerul, Kharghar & Ulwe</span>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="brand-badge" />
+        <div class="brand-title">
+          <strong>Gupta Sandwich & Snacks</strong>
+          <span>Pure Veg • Navi Mumbai</span>
+        </div>
       </a>
+      <nav class="nav-links">
+        <a href="index.html">Welcome</a>
+        <a href="menu.html" class="active">Location & Menu</a>
+        <a href="physical-menu.html">Menu PDF</a>
+        <a href="contact.html">Outlets</a>
+        <a href="menu.html" class="nav-cta">Order Now →</a>
+      </nav>
     </div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="menu.html" class="active">Order Menu</a>
-      <a href="physical-menu.html">Menu Card (PDF)</a>
-      <a href="contact.html">Outlets & Contact</a>
-    </nav>
   </header>
 
-  <div class="loc-strip">
-    <div class="loc-strip-inner">
-      <span class="loc-label">📍 Choose Location:</span>
+  <main class="container">
+    <section class="location-panel">
+      <div class="location-panel-text">
+        <h2>Step 1: Choose Your Location</h2>
+        <p id="active-branch-label">Selected: Nerul (Nerul & Kharghar Menu)</p>
+      </div>
       <div class="loc-pills">
         <button class="loc-pill" data-branch="nerul" onclick="setBranch('nerul')">Nerul</button>
         <button class="loc-pill" data-branch="kharghar" onclick="setBranch('kharghar')">Kharghar</button>
         <button class="loc-pill" data-branch="ulwe" onclick="setBranch('ulwe')">Ulwe</button>
       </div>
-      <span id="active-branch-text" style="font-size:11px; color:#ccc;"></span>
-    </div>
-  </div>
+    </section>
 
-  <main class="container">
-    <h2 class="section-title">🥪 Full Menu</h2>
+    <div class="section-head">
+      <h2 class="section-title">Step 2: Pick From the Menu</h2>
+      <span class="section-sub">Nerul & Kharghar share one menu • Ulwe has its own menu</span>
+    </div>
+
     <div class="tabs" id="cat-tabs"></div>
     <div class="grid" id="menu-grid"></div>
   </main>
