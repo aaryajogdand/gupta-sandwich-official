@@ -1,127 +1,206 @@
-:root {
-  --ink: #0d0d0f;
-  --ink-soft: #18181c;
-  --surface: #fbf7f2;
-  --card: #ffffff;
-  --text: #18181b;
-  --muted: #5e5e68;
-  --accent: #f59e0b;
-  --accent-deep: #ea580c;
-  --crimson: #dc2626;
-  --veg: #16a34a;
-  --whatsapp: #25d366;
-  --border: #ece4da;
+/* Full-size logo styling (replaces small circle logo) */
+.nav-logo-full {
+  height: 46px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 8px;
+  display: block;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+.hero-logo-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 10px 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
-body {
-  background: var(--surface);
-  color: var(--text);
-  padding-bottom: 100px;
-  line-height: 1.45;
-  background-image: 
-    radial-gradient(#ea580c 0.5px, transparent 0.5px), 
-    radial-gradient(#ea580c 0.5px, #fbf7f2 0.5px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
-  background-color: var(--surface);
+.hero-logo-full {
+  width: auto;
+  max-width: min(320px, 78vw);
+  max-height: 110px;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
-/* Subtle hand-drawn doodle accents */
-.doodle-header::before {
-  content: "🥪";
-  margin-right: 8px;
-  font-size: 1.3rem;
-}
-.doodle-header::after {
-  content: " ✨";
-  margin-left: 6px;
-  font-size: 1.1rem;
-}
-.doodle-location::before {
-  content: "📍";
-  margin-right: 8px;
-}
-.doodle-menu::before {
-  content: "🍔";
-  margin-right: 8px;
+.footer-logo-full {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 8px;
+  margin: 0 auto 10px;
+  display: block;
 }
 
-/* Top Navigation Bar */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  background: rgba(13, 13, 15, 0.98);
-  backdrop-filter: blur(10px);
-  border-bottom: 2px solid var(--accent);
+/* Hero Banner with Uploaded WebP */
+.hero-banner {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 20px;
+  color: #fff8ee;
+  position: relative;
 }
 
-.nav-wrap {
-  max-width: 1120px;
+.hero-inner {
+  max-width: 780px;
   margin: 0 auto;
-  padding: 14px 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-pill {
+  display: inline-block;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.hero-banner h1 {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1.12;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.hero-banner h1 span {
+  color: #f59e0b;
+}
+
+.hero-sub {
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  line-height: 1.5;
+  color: #f4ece1;
+  margin-bottom: 26px;
+}
+
+.locations-highlight {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  color: #fbbf24;
+  font-weight: 800;
+}
+
+/* Food Doodles & Dish Showcase */
+.showcase-wrap {
+  max-width: 1140px;
+  margin: 48px auto;
+  padding: 0 18px;
+  position: relative;
+}
+
+.showcase-wrap::before {
+  content: "🥪  🧀  🥤  🌶️  🥪  🧀  🥤  🌶️";
+  display: block;
+  text-align: center;
+  font-size: 1.05rem;
+  letter-spacing: 10px;
+  opacity: 0.35;
+  margin-bottom: 18px;
+}
+
+.showcase-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.doodle-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  color: #d97706;
+}
+
+.food-doodle {
+  width: 34px;
+  height: 34px;
+  opacity: 0.85;
+}
+
+.showcase-head h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: #18181b;
+  margin-bottom: 8px;
+}
+
+.showcase-lead {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: #3f3f46;
+}
+
+.dish-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.gallery-card {
+  background: #ffffff;
+  border: 1px solid #eadfd2;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(24, 24, 27, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(24, 24, 27, 0.11);
+}
+
+.gallery-img-box {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f5efe6;
+}
+
+.gallery-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.brand-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: #fff;
-}
-
-/* Full, uncropped rectangular logo styling */
-.brand-badge {
-  height: 52px;
-  width: auto;
-  border-radius: 8px;
-  object-fit: contain;
-  background: #fff;
-  padding: 3px 6px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-}
-
-.brand-title {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-title strong {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  color: #fff;
-}
-
-.brand-title span {
-  font-size: 12px;
-  color: #86efac;
+  padding: 10px 14px;
+  font-size: 0.9rem;
   font-weight: 700;
+  color: #27272a;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
+.gallery-caption a {
+  color: #d97706;
   text-decoration: none;
-  color: #e4e4e7;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius
+}
+
+/* Bigger location & key labels across pages */
+.location-badge,
+.outlet-title,
+.branch-pill {
+  font-size: clamp(1.05rem, 2vw, 1.3rem) !important;
+  font-weight: 800 !important;
+}
