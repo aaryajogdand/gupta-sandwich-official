@@ -3,42 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gupta Sandwich &amp; Snacks Corner — Pure Veg</title>
+  <title>Gupta Sandwich & Snacks Corner — Nerul, Kharghar & Ulwe</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .hero-banner-card {
-      position: relative;
+    .gallery-dish-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
       overflow: hidden;
-      border-radius: 18px;
-      background-color: #23170d;
-      background-image: linear-gradient(rgba(22, 14, 7, 0.72), rgba(22, 14, 7, 0.82)), url("assets/hero-bg.jpg");
-      background-size: cover;
-      background-position: center;
-      color: #fffaf2;
-      padding: 28px 24px;
-      margin-bottom: 20px;
-    }
-    .hero-banner-card .step-pill {
-      background: #f59e0b;
-      color: #1c1208;
-    }
-    .hero-banner-card .step-title,
-    .hero-banner-card .step-desc {
-      color: #fffaf2;
-    }
-    .hero-brand-row {
+      box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06);
       display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
+      flex-direction: column;
     }
-    .hero-logo-img {
-      width: 68px;
-      height: 68px;
+    .gallery-dish-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid rgba(255, 250, 242, 0.35);
-      background: #fff;
+      display: block;
+    }
+    .gallery-dish-meta {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .gallery-dish-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-deep);
+    }
+    .gallery-dish-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
     }
   </style>
 </head>
@@ -46,7 +46,7 @@
   <header class="site-header">
     <div class="nav-wrap">
       <a href="index.html" class="brand-box">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich &amp; Snacks Corner Logo" class="logo-full-nav" />
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="logo-full-nav" />
         <div class="brand-meta">
           <strong>Gupta Sandwich &amp; Snacks Corner</strong>
           <span>Pure Veg • Nerul, Kharghar &amp; Ulwe</span>
@@ -61,85 +61,106 @@
     </div>
   </header>
 
-  <main class="page-container">
-    <section class="hero-banner-card">
-      <div class="hero-brand-row">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich &amp; Snacks Corner" class="hero-logo-img" />
-        <div>
-          <span class="step-pill">Pure Veg</span>
-          <h1 class="step-title" style="margin-top: 6px;">Gupta Sandwich &amp; Snacks Corner</h1>
-        </div>
+  <section
+    class="hero-stage"
+    style="background-image: linear-gradient(rgba(16, 13, 10, 0.72), rgba(16, 13, 10, 0.84)), url('assets/da727daa-fdc2-4514-b76f-b5829bcac33b.webp');"
+  >
+    <div class="hero-content">
+      <div class="hero-logo-frame">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Official Logo" class="logo-full-hero" />
       </div>
-      <p class="step-desc">Sandwiches, grilled favorites, pizzas, chaat, shakes &amp; snacks across Nerul, Kharghar, and Ulwe.</p>
-      <div class="hero-btns" style="margin-top: 16px;">
-        <a href="menu.html" class="btn-amber">Browse Order Menu →</a>
-        <a href="contact.html" class="btn-dark-outline">Order &amp; Payment</a>
+      <div class="shop-kicker">Gupta Sandwich &amp; Snacks Corner • 100% Pure Veg</div>
+      <h1>Hot Grills &amp; <span>Cool Sips.</span></h1>
+      <p class="hero-sub">
+        Golden toasts, cheesy grills, street snacks &amp; cold beverages across
+        <strong>Nerul • Kharghar • Ulwe</strong>.
+      </p>
+      <div class="hero-btns">
+        <a href="menu.html" class="btn-amber">Step 1: Choose Location &amp; Order →</a>
+        <a href="#dish-gallery" class="btn-dark-outline">Explore Dish Gallery</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="step-card">
-      <span class="step-pill">Step 1</span>
-      <h2 class="step-title">Choose Your Location</h2>
-      <p class="step-desc">Select Nerul, Kharghar, or Ulwe to set your outlet menu.</p>
-      <div class="location-grid">
-        <button type="button" class="loc-btn" data-select-location="Nerul">
-          <strong>Nerul</strong>
-          <span>Nerul &amp; Kharghar Menu</span>
-        </button>
-        <button type="button" class="loc-btn" data-select-location="Kharghar">
-          <strong>Kharghar</strong>
-          <span>Nerul &amp; Kharghar Menu</span>
-        </button>
-        <button type="button" class="loc-btn" data-select-location="Ulwe">
-          <strong>Ulwe</strong>
-          <span>Ulwe Menu</span>
-        </button>
-      </div>
-    </section>
+  <main id="dish-gallery" class="page-container">
+    <div class="doodle-band" aria-hidden="true">
+      <svg viewBox="0 0 48 32" class="doodle-svg">
+        <path d="M6 15 L24 5 L42 15 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M6 19 Q15 15 24 19 T42 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <rect x="7" y="22" width="34" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+      </svg>
+      <span class="doodle-tag">Freshly Prepared Every Day</span>
+      <svg viewBox="0 0 36 36" class="doodle-svg">
+        <path d="M10 12 H26 L23 30 H13 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M19 12 L24 5 H28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
 
-    <section class="step-card">
-      <span class="step-pill">Dish Showcase</span>
-      <h2 class="step-title">Featured Dishes</h2>
-      <div id="showcase-gallery" class="dish-price-grid"></div>
-    </section>
+    <div class="step-card">
+      <h2 class="step-title">Our Food Gallery</h2>
+      <p class="step-desc">Every dish featured in our 28-photo showcase from Gupta Sandwich &amp; Snacks Corner.</p>
+      <div id="food-gallery-28" class="gallery-28-grid"></div>
+    </div>
   </main>
 
-  <footer class="site-footer" style="text-align: center; padding: 20px;">
-    <p>Gupta Sandwich &amp; Snacks Corner • Pure Veg • Nerul • Kharghar • Ulwe</p>
+  <footer class="site-footer">
+    <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="logo-full-footer" />
+    <p><strong>Gupta Sandwich &amp; Snacks Corner</strong> • Pure Veg • Nerul, Kharghar &amp; Ulwe</p>
   </footer>
 
   <script>
-    (function () {
-      const gallery = document.getElementById("showcase-gallery");
-      if (!gallery) return;
-      for (let i = 1; i <= 28; i++) {
-        const num = String(i).padStart(2, "0");
-        const card = document.createElement("div");
-        card.className = "dish-price-card";
+    const GALLERY_DISHES_28 = [
+      "Chilli Cheese Toast Sandwich",
+      "Masala Toast Sandwich",
+      "Diet Mint Grill Sandwich",
+      "Alu Butter Slice",
+      "Panini",
+      "Mushroom Cheese Garlic Bread",
+      "Paneer Cheese Garlic Bread",
+      "Watermelon Juice",
+      "Pineapple Juice",
+      "Mango Juice",
+      "Veg Cheese Pizza",
+      "Corn Cheese Garlic Bread",
+      "Mint Mojito",
+      "Blue Curacao",
+      "Bhel Puri",
+      "Veg Mayo Cheese Grill Sandwich",
+      "Tandoori Paneer Cheese Grill Sandwich",
+      "Ragada Masala Puri",
+      "Pani Puri",
+      "Dahi Batata Puri",
+      "Veg Masala Cheese Grill Sandwich",
+      "Tandoori Paneer Cheese Grill Sandwich",
+      "Veg Cheese Grill Sandwich",
+      "Diwani Cheese Grill Sandwich",
+      "Jam Toast Sandwich",
+      "Chocolate Toast Sandwich",
+      "Veg Toast Sandwich",
+      "Bhel Puri & Sev Puri"
+    ];
 
-        const img = document.createElement("img");
-        img.src = `assets/dish-${num}.jpg`;
-        img.alt = `Dish #${num}`;
-        img.loading = "lazy";
-        img.style.width = "100%";
-        img.style.height = "150px";
-        img.style.objectFit = "cover";
-        img.style.borderRadius = "10px";
-        img.onerror = function () {
-          card.remove();
-        };
-
-        const label = document.createElement("div");
-        label.style.marginTop = "8px";
-        label.style.fontWeight = "700";
-        label.textContent = `Dish #${num}`;
-
-        card.appendChild(img);
-        card.appendChild(label);
-        gallery.appendChild(card);
-      }
-    })();
+    const galleryContainer = document.getElementById("food-gallery-28");
+    GALLERY_DISHES_28.forEach((dishName, idx) => {
+      const numStr = String(idx + 1).padStart(2, "0");
+      const card = document.createElement("figure");
+      card.className = "gallery-dish-card";
+      card.innerHTML = `
+        <img
+          src="assets/dish-${numStr}.jpg"
+          alt="Dish ${numStr}: ${dishName}"
+          loading="lazy"
+          onerror="this.closest('.gallery-dish-card').remove();"
+        />
+        <figcaption class="gallery-dish-meta">
+          <span class="gallery-dish-num">Dish #${numStr}</span>
+          <span class="gallery-dish-title">${dishName}</span>
+        </figcaption>
+      `;
+      galleryContainer.appendChild(card);
+    });
   </script>
-  <script src="app.js"></script>
 </body>
 </html>
+
+ 
