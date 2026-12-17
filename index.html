@@ -3,78 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome | Gupta Sandwich & Snacks Corner</title>
+  <title>Gupta Sandwich & Snacks Corner — Pure Veg • Nerul, Kharghar & Ulwe</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <header>
+<body class="welcome-page">
+  <header class="site-header">
     <div class="nav-wrap">
       <a href="index.html" class="brand-link">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="brand-badge" />
-        <div class="brand-title">
-          <strong>Gupta Sandwich & Snacks</strong>
-          <span>Pure Veg • Navi Mumbai</span>
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="nav-logo-full" />
+        <div class="brand-copy">
+          <strong>Gupta Sandwich & Snacks Corner</strong>
+          <span>Pure Veg • Nerul, Kharghar & Ulwe</span>
         </div>
       </a>
       <nav class="nav-links">
-        <a href="index.html" class="active">Welcome</a>
-        <a href="menu.html">Location & Menu</a>
-        <a href="physical-menu.html">Menu PDF</a>
-        <a href="contact.html">Outlets</a>
-        <a href="menu.html" class="nav-cta">Order Now →</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="menu.html">Order Menu</a>
+        <a href="physical-menu.html">Menu Card (PDF)</a>
+        <a href="contact.html">Outlets & Contact</a>
+        <a href="checkout.html">Checkout</a>
       </nav>
     </div>
   </header>
 
-  <section class="welcome-hero">
+  <!-- Hero Section with Uploaded WebP Background -->
+  <section class="hero-banner" style="background-image: linear-gradient(rgba(12, 10, 8, 0.72), rgba(12, 10, 8, 0.84)), url('assets/da727daa-fdc2-4514-b76f-b5829bcac33b.webp');">
     <div class="hero-inner">
-      <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" style="max-width: 240px; width: 100%; height: auto; border-radius: 12px; margin: 0 auto 18px; display: block;" />
-      <h1>The Art of <span>Hot Grills & Cool Sips</span></h1>
-      <p>Pure veg sandwiches, grilled specials, chaat, shakes, and snacks crafted fresh across Nerul, Kharghar, and Ulwe.</p>
+      <div class="hero-logo-card">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Full Logo" class="hero-logo-full" />
+      </div>
+
+      <span class="hero-pill">100% Pure Veg • Freshly Crafted Daily</span>
+
+      <h1>Freshly Toasted. <span>Melt-In-Mouth Good.</span></h1>
+
+      <p class="hero-sub">
+        Hot grilled sandwiches, cheesy melts, chaat, shakes, and crispy snacks across
+        <strong class="locations-highlight">Nerul • Kharghar • Ulwe</strong>.
+      </p>
+
       <div class="hero-actions">
-        <a href="menu.html" class="btn-amber">Choose Location & Order →</a>
-        <a href="physical-menu.html" class="btn-dark-glass">View Menu PDF</a>
+        <a href="menu.html" class="btn-primary">Choose Location & Order →</a>
+        <a href="physical-menu.html" class="btn-ghost">View Menu PDF</a>
       </div>
     </div>
   </section>
 
-  <main class="container">
-    <div class="section-head">
-      <h2 class="section-title">⭐ Crowd Favorites</h2>
-      <span class="section-sub">Switch outlet anytime on the Menu page</span>
-    </div>
-    <div class="grid" id="home-picks-grid"></div>
+  <!-- Dish Showcase Only (No Crowd Favorites, No "28 uploaded kitchen photos" text) -->
+  <main class="showcase-wrap">
+    <div class="showcase-head">
+      <div class="doodle-row" aria-hidden="true">
+        <!-- Sandwich Doodle -->
+        <svg viewBox="0 0 48 32" class="food-doodle">
+          <path d="M6 15 L24 5 L42 15 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M6 19 Q15 15 24 19 T42 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <rect x="7" y="22" width="34" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <!-- Cup / Sip Doodle -->
+        <svg viewBox="0 0 36 36" class="food-doodle">
+          <path d="M10 12 H26 L23 30 H13 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M19 12 L24 5 H28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- Sparkle / Snack Doodle -->
+        <svg viewBox="0 0 32 32" class="food-doodle">
+          <path d="M16 4 L18.8 13.2 L28 16 L18.8 18.8 L16 28 L13.2 18.8 L4 16 L13.2 13.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
 
-    <div class="section-head" style="margin-top:34px;">
-      <h2 class="section-title">📸 Dish Showcase</h2>
-      <span class="section-sub">28 uploaded kitchen photos</span>
+      <h2>Fresh From Our Kitchen</h2>
+      <p class="showcase-lead">
+        A glimpse of the golden toasts, loaded grills, and snack favorites waiting at
+        <strong>Nerul, Kharghar & Ulwe</strong>.
+      </p>
     </div>
-    <div class="gallery-grid" id="gallery-grid"></div>
+
+    <div id="dish-showcase-grid" class="dish-gallery-grid"></div>
   </main>
 
-  <div class="cart-bar" id="cart-bar">
-    <div class="cart-summary">
-      <span id="cart-count">0 Items</span>
-      <strong id="cart-total">₹0</strong>
-    </div>
-    <button class="wa-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp →</button>
-  </div>
+  <footer class="site-footer">
+    <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner" class="footer-logo-full" />
+    <p><strong>Gupta Sandwich & Snacks Corner</strong> • Pure Veg • Nerul, Kharghar & Ulwe</p>
+  </footer>
 
-  <script src="app.js"></script>
   <script>
-    function renderCurrentPageMenu() {
-      const list = getActiveMenu();
-      const featured = list.filter(item => item.featured);
-      document.getElementById("home-picks-grid").innerHTML =
-        (featured.length ? featured : list.slice(0, 6)).map(createCardHTML).join("");
+    // Renders the dish showcase cleanly from assets/dish-01.jpg ... assets/dish-28.jpg
+    // without showing any "28 uploaded kitchen photos" counter text.
+    const galleryEl = document.getElementById("dish-showcase-grid");
+    const TOTAL_DISH_IMAGES = 28;
+
+    for (let i = 1; i <= TOTAL_DISH_IMAGES; i++) {
+      const num = String(i).padStart(2, "0");
+      const src = `assets/dish-${num}.jpg`;
+
+      const card = document.createElement("figure");
+      card.className = "gallery-card";
+      card.innerHTML = `
+        <div class="gallery-img-box">
+          <img
+            src="${src}"
+            alt="Gupta Sandwich signature dish ${num}"
+            loading="lazy"
+            onerror="this.closest('.gallery-card').remove();"
+          />
+        </div>
+        <figcaption class="gallery-caption">
+          <span>Pure Veg Special</span>
+          <a href="menu.html">Order →</a>
+        </figcaption>
+      `;
+      galleryEl.appendChild(card);
     }
-    function onBranchChanged() {
-      renderCurrentPageMenu();
-    }
-    document.getElementById("gallery-grid").innerHTML = GALLERY_PHOTOS.map(p =>
-      `<div class="gallery-card"><img src="${p.src}" alt="${p.label}" loading="lazy" /><span>${p.label}</span></div>`
-    ).join("");
-    renderCurrentPageMenu();
   </script>
 </body>
 </html>
