@@ -3,23 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact & Final WhatsApp Order — Gupta Sandwich & Snacks Corner</title>
+  <title>Contact &amp; Order — Gupta Sandwich &amp; Snacks Corner</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .field-label {
-      display: block;
-      font-weight: 800;
-      margin: 12px 0 6px;
-      color: var(--ink);
+    .pay-choice-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0 18px;
     }
-    .field-input {
-      width: 100%;
-      padding: 12px 14px;
+    .pay-choice-btn {
+      padding: 12px 18px;
       border-radius: 12px;
-      border: 1.5px solid var(--line);
-      background: var(--bg-cream);
-      color: var(--ink);
-      font-size: 1rem;
+      border: 2px solid var(--line, #d6c7b2);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pay-choice-btn.active {
+      border-color: #d97706;
+      background: #fef3c7;
+    }
+    .upi-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid #e6d8c5;
+      background: #fffdf9;
+    }
+    .upi-box.visible {
+      display: block;
+    }
+    .upi-box img {
+      max-width: 240px;
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-top: 10px;
     }
   </style>
 </head>
@@ -43,80 +64,70 @@
   </header>
 
   <main class="page-container">
-    <div class="doodle-band" aria-hidden="true">
-      <svg viewBox="0 0 36 36" class="doodle-svg">
-        <path d="M10 12 H26 L23 30 H13 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
-        <path d="M19 12 L24 5 H28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <span class="doodle-tag">Final Location Check &amp; WhatsApp Order</span>
-      <svg viewBox="0 0 32 32" class="doodle-svg">
-        <path d="M16 4 L18.8 13.2 L28 16 L18.8 18.8 L16 28 L13.2 18.8 L4 16 L13.2 13.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-      </svg>
-    </div>
-
-    <!-- Choose Location Again Before Sending Final Order -->
     <section class="step-card">
-      <span class="step-badge">Final Location Selection</span>
-      <h1 class="step-title">Confirm Outlet Location</h1>
-      <p class="step-desc">Select or switch your outlet location below before sending the final WhatsApp order to the owner.</p>
-
-      <div class="location-picker-grid">
-        <button type="button" class="loc-btn" data-select-location="Nerul">
-          <strong>Nerul</strong>
-          <span>Nerul &amp; Kharghar Menu</span>
-        </button>
-        <button type="button" class="loc-btn" data-select-location="Kharghar">
-          <strong>Kharghar</strong>
-          <span>Nerul &amp; Kharghar Menu</span>
-        </button>
-        <button type="button" class="loc-btn" data-select-location="Ulwe">
-          <strong>Ulwe</strong>
-          <span>Ulwe Menu</span>
-        </button>
-      </div>
+      <h1 class="step-title">Your Selected Items</h1>
+      <div id="selected-items-preview"></div>
     </section>
 
-    <!-- Final WhatsApp Order Form -->
     <section class="step-card">
-      <span class="step-badge">Send Order to Owner</span>
-      <h2 class="step-title">Order Summary — <span id="current-location-label">Nerul</span></h2>
-      <p class="step-desc" id="bar-order-summary"><strong>Nerul</strong> • 0 items • <strong>₹0</strong></p>
+      <h2 class="step-title">Choose Payment Method</h2>
+      <p class="step-desc">Tap Cash on Delivery or UPI below.</p>
 
-      <label for="order-customer-name" class="field-label">Your Name</label>
-      <input type="text" id="order-customer-name" class="field-input" placeholder="Enter your name" />
-
-      <label for="order-customer-address" class="field-label">Delivery Address / Pickup Note</label>
-      <input type="text" id="order-customer-address" class="field-input" placeholder="Flat / Building / Sector or Counter Pickup" />
-
-      <label for="order-payment-note" class="field-label">Payment Preference (Optional)</label>
-      <input type="text" id="order-payment-note" class="field-input" placeholder="e.g. Cash on Delivery or UPI" />
-
-      <div class="hero-btns" style="justify-content: flex-start; margin-top: 18px;">
-        <button type="button" class="btn-whatsapp" onclick="submitFinalContactWhatsApp()">
-          Send Final WhatsApp Order to Owner →
+      <div class="pay-choice-row" role="group" aria-label="Payment method">
+        <button type="button" id="btn-pay-cod" class="pay-choice-btn active" onclick="choosePayment('Cash on Delivery')">
+          Cash on Delivery
         </button>
-        <a href="menu.html" class="btn-dark-outline" style="color: var(--ink); background: var(--bg-warm); border-color: var(--line);">
-          ← Edit Items or Quantities
-        </a>
+        <button type="button" id="btn-pay-upi" class="pay-choice-btn" onclick="choosePayment('UPI')">
+          UPI
+        </button>
       </div>
+
+      <div id="upi-details-box" class="upi-box">
+        <div><strong>Merchant Name:</strong> Gupta Sandwich and Snacks Corner</div>
+        <div><strong>UPI ID:</strong> <code>paytm.s3hz3zc@pty</code></div>
+        <img src="assets/upi-qr.jpg" alt="Paytm UPI QR Code for Gupta Sandwich and Snacks Corner" />
+      </div>
+
+      <form id="order-form" style="margin-top: 18px; display: flex; flex-direction: column; gap: 12px;">
+        <label>
+          <strong>Your Name</strong><br />
+          <input type="text" id="cust-name" required style="width: 100%; padding: 10px; margin-top: 4px;" />
+        </label>
+        <label>
+          <strong>Delivery Address / Pickup Details</strong><br />
+          <textarea id="cust-address" rows="3" required style="width: 100%; padding: 10px; margin-top: 4px;"></textarea>
+        </label>
+        <button type="submit" class="btn-whatsapp" style="align-self: flex-start;">
+          Send Order on WhatsApp
+        </button>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="logo-full-footer" />
-    <p><strong>Gupta Sandwich &amp; Snacks Corner</strong> • Pure Veg • Nerul, Kharghar &amp; Ulwe</p>
-  </footer>
-
   <script src="app.js"></script>
   <script>
-    function submitFinalContactWhatsApp() {
-      sendWhatsAppOrder({
-        loc: getSelectedLocation(),
-        customerName: document.getElementById("order-customer-name").value.trim(),
-        customerAddress: document.getElementById("order-customer-address").value.trim(),
-        paymentNote: document.getElementById("order-payment-note").value.trim()
-      });
+    let selectedPayment = "Cash on Delivery";
+
+    function choosePayment(method) {
+      selectedPayment = method;
+      const codBtn = document.getElementById("btn-pay-cod");
+      const upiBtn = document.getElementById("btn-pay-upi");
+      const upiBox = document.getElementById("upi-details-box");
+
+      codBtn.classList.toggle("active", method === "Cash on Delivery");
+      upiBtn.classList.toggle("active", method === "UPI");
+      upiBox.classList.toggle("visible", method === "UPI");
     }
+
+    document.getElementById("order-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.sendWhatsAppOrder({
+        loc: window.getSelectedLocation(),
+        customerName: document.getElementById("cust-name").value.trim(),
+        customerAddress: document.getElementById("cust-address").value.trim(),
+        paymentNote: selectedPayment
+      });
+    });
   </script>
 </body>
 </html>
