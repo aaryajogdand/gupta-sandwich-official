@@ -4,7 +4,7 @@ const OUTLET_META = {
     menuGroup: "kharghar",
     pdfFile: "assets/menu-kharghar.pdf",
     menuNote: "Nerul & Kharghar Menu",
-    phone: "9702942672",
+    phone: "919702942672",
     address: "Sector 20, Nerul, Navi Mumbai"
   },
   Kharghar: {
@@ -12,7 +12,7 @@ const OUTLET_META = {
     menuGroup: "kharghar",
     pdfFile: "assets/menu-kharghar.pdf",
     menuNote: "Nerul & Kharghar Menu",
-    phone: "9702942672",
+    phone: "919702942672",
     address: "Sector 12, Kharghar, Navi Mumbai"
   },
   Ulwe: {
@@ -20,7 +20,7 @@ const OUTLET_META = {
     menuGroup: "ulwe",
     pdfFile: "assets/menu-ulwe.pdf",
     menuNote: "Ulwe Menu",
-    phone: "9702942672",
+    phone: "919702942672",
     address: "Sector 19, Ulwe, Navi Mumbai"
   }
 };
