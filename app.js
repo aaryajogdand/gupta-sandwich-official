@@ -1,831 +1,418 @@
-(function () {
-  const OUTLET_META = {
-    Nerul: {
-      label: "Nerul",
-      menuGroup: "kharghar",
-      pdfFile: "assets/menu-kharghar.pdf",
-      menuNote: "Nerul & Kharghar Menu",
-      phone: "9702942672"
-    },
-    Kharghar: {
-      label: "Kharghar",
-      menuGroup: "kharghar",
-      pdfFile: "assets/menu-kharghar.pdf",
-      menuNote: "Nerul & Kharghar Menu",
-      phone: "9702942672"
-    },
-    Ulwe: {
-      label: "Ulwe",
-      menuGroup: "ulwe",
-      pdfFile: "assets/menu-ulwe.pdf",
-      menuNote: "Ulwe Menu",
-      phone: "9702942672"
-    }
-  };
+/* Gupta Sandwich & Snacks Corner - Central Application Logic */
 
-  // Maps normalized dish name -> dish number(s) from the 28-dish sheet
-  const DISH_PHOTO_NUMBERS = {
-    "chilli cheese toast sandwich": ["01"],
-    "masala toast sandwich": ["02"],
-    "diet mint grill sandwich": ["03"],
-    "alu butter slice": ["04"],
-    "panini": ["05"],
-    "veg cheese panini": ["05"],
-    "multigrain panini": ["05"],
-    "mushroom cheese garlic bread": ["06"],
-    "paneer cheese garlic bread": ["07"],
-    "watermelon juice": ["08"],
-    "pineapple juice": ["09"],
-    "mango juice": ["10"],
-    "veg cheese pizza": ["11"],
-    "corn cheese garlic bread": ["12"],
-    "mint mojito": ["13"],
-    "blue curacao": ["14"],
-    "bhel puri": ["15", "28"],
-    "veg mayo cheese grill sandwich": ["16"],
-    "veg mayo cheese grilled sandwich": ["16"],
-    "tandoori paneer cheese grill sandwich": ["17", "22"],
-    "tandoori paneer cheese grill": ["17", "22"],
-    "ragada masala puri": ["18"],
-    "pani puri": ["19"],
-    "dahi batata puri": ["20"],
-    "veg masala cheese grill sandwich": ["21"],
-    "veg masala cheese grilled sandwich": ["21"],
-    "veg cheese grill sandwich": ["23"],
-    "veg cheese grilled sandwich": ["23"],
-    "diwani cheese grill sandwich": ["24"],
-    "diwani cheese grilled sandwich": ["24"],
-    "jam toast sandwich": ["25"],
-    "jam cheese toast sandwich": ["25"],
-    "jam butter toast sandwich": ["25"],
-    "chocolate toast sandwich": ["26"],
-    "veg toast sandwich": ["27"],
-    "sev puri": ["28"]
-  };
-
-  function normalizeName(str) {
-    return String(str || "")
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .trim();
+const OUTLET_NUMBERS = {
+  Nerul: {
+    primary: "919920294267",
+    secondary: "917738602425",
+    display: "+91 99202 94267 / +91 77386 02425",
+    area: "Nerul, Navi Mumbai"
+  },
+  Kharghar: {
+    primary: "9702942672", // Replace XXXXXXXXXX with Kharghar's 10-digit WhatsApp number
+    display: "9702942672",
+    area: "Kharghar, Navi Mumbai"
+  },
+  Ulwe: {
+    primary: "919136464267",
+    secondary: "919136464268",
+    display: "+91 91364 64267 / +91 91364 64268",
+    area: "Ulwe, Navi Mumbai"
   }
+};
 
-  function getDishNums(dishName) {
-    return DISH_PHOTO_NUMBERS[normalizeName(dishName)] || [];
+const PAYMENT_OPTIONS = ["Cash on Delivery"];
+
+const MENU_CATALOG = [
+  // Sandwiches & Toasts
+  { id: "dish-01", code: "#01", name: "Veg Sandwich", price: 50, category: "Sandwiches & Toasts", img: "assets/dishes/dish-01.jpg" },
+  { id: "dish-02", code: "#02", name: "Veg Toast Sandwich", price: 65, category: "Sandwiches & Toasts", img: "assets/dishes/dish-02.jpg" },
+  { id: "dish-03", code: "#03", name: "Cheese Sandwich", price: 75, category: "Sandwiches & Toasts", img: "assets/dishes/dish-03.jpg" },
+  { id: "dish-04", code: "#04", name: "Cheese Toast Sandwich", price: 90, category: "Sandwiches & Toasts", img: "assets/dishes/dish-04.jpg" },
+  { id: "dish-05", code: "#05", name: "Veg Cheese Toast Sandwich", price: 105, category: "Sandwiches & Toasts", img: "assets/dishes/dish-05.jpg" },
+  { id: "dish-06", code: "#06", name: "Chutney Cheese Toast Sandwich", price: 95, category: "Sandwiches & Toasts", img: "assets/dishes/dish-06.jpg" },
+  { id: "dish-07", code: "#07", name: "Aloo Mattar Toast Sandwich", price: 85, category: "Sandwiches & Toasts", img: "assets/dishes/dish-07.jpg" },
+  { id: "dish-08", code: "#08", name: "Aloo Cheese Toast Sandwich", price: 105, category: "Sandwiches & Toasts", img: "assets/dishes/dish-08.jpg" },
+  { id: "dish-09", code: "#09", name: "Jam Toast Sandwich", price: 70, category: "Sandwiches & Toasts", img: "assets/dishes/dish-09.jpg" },
+  { id: "dish-10", code: "#10", name: "Chocolate Toast Sandwich", price: 85, category: "Sandwiches & Toasts", img: "assets/dishes/dish-10.jpg" },
+
+  // Grilled Sandwiches
+  { id: "dish-11", code: "#11", name: "Veg Grill Sandwich", price: 110, category: "Grilled Sandwiches", img: "assets/dishes/dish-11.jpg" },
+  { id: "dish-12", code: "#12", name: "Veg Cheese Grill Sandwich", price: 135, category: "Grilled Sandwiches", img: "assets/dishes/dish-12.jpg" },
+  { id: "dish-13", code: "#13", name: "Paneer Cheese Grill Sandwich", price: 150, category: "Grilled Sandwiches", img: "assets/dishes/dish-13.jpg" },
+  { id: "dish-14", code: "#14", name: "Corn Cheese Grill Sandwich", price: 140, category: "Grilled Sandwiches", img: "assets/dishes/dish-14.jpg" },
+  { id: "dish-15", code: "#15", name: "Mushroom Cheese Grill Sandwich", price: 145, category: "Grilled Sandwiches", img: "assets/dishes/dish-15.jpg" },
+  { id: "dish-16", code: "#16", name: "Schezwan Cheese Grill Sandwich", price: 140, category: "Grilled Sandwiches", img: "assets/dishes/dish-16.jpg" },
+  { id: "dish-17", code: "#17", name: "Masala Grill Sandwich", price: 120, category: "Grilled Sandwiches", img: "assets/dishes/dish-17.jpg" },
+  { id: "dish-18", code: "#18", name: "Gupta Special Jain Grill", price: 145, category: "Grilled Sandwiches", img: "assets/dishes/dish-18.jpg" },
+  { id: "dish-19", code: "#19", name: "Gupta Special Maharaja Grill", price: 175, category: "Grilled Sandwiches", img: "assets/dishes/dish-19.jpg" },
+
+  // Street Snacks & Sips
+  { id: "dish-20", code: "#20", name: "Masala Toast", price: 70, category: "Street Snacks & Sips", img: "assets/dishes/dish-20.jpg" },
+  { id: "dish-21", code: "#21", name: "Cheese Masala Toast", price: 95, category: "Street Snacks & Sips", img: "assets/dishes/dish-21.jpg" },
+  { id: "dish-22", code: "#22", name: "Crispy French Fries", price: 80, category: "Street Snacks & Sips", img: "assets/dishes/dish-22.jpg" },
+  { id: "dish-23", code: "#23", name: "Peri Peri French Fries", price: 95, category: "Street Snacks & Sips", img: "assets/dishes/dish-23.jpg" },
+  { id: "dish-24", code: "#24", name: "Cheese Loaded Fries", price: 120, category: "Street Snacks & Sips", img: "assets/dishes/dish-24.jpg" },
+  { id: "dish-25", code: "#25", name: "Cold Coffee", price: 75, category: "Street Snacks & Sips", img: "assets/dishes/dish-25.jpg" },
+  { id: "dish-26", code: "#26", name: "Cold Coffee with Ice Cream", price: 95, category: "Street Snacks & Sips", img: "assets/dishes/dish-26.jpg" },
+  { id: "dish-27", code: "#27", name: "KitKat Shake", price: 105, category: "Street Snacks & Sips", img: "assets/dishes/dish-27.jpg" },
+  { id: "dish-28", code: "#28", name: "Fresh Lime Soda / Mojito", price: 60, category: "Street Snacks & Sips", img: "assets/dishes/dish-28.jpg" }
+];
+
+const STORAGE_KEYS = {
+  location: "gupta_selected_location",
+  cart: "gupta_cart_items",
+  rating: "gupta_last_rating"
+};
+
+function normalizeLocation(loc) {
+  if (!loc) return "Kharghar";
+  const cleaned = String(loc).trim().toLowerCase();
+  if (cleaned.includes("nerul")) return "Nerul";
+  if (cleaned.includes("ulwe")) return "Ulwe";
+  if (cleaned.includes("kharghar")) return "Kharghar";
+  return "Kharghar";
+}
+
+function getSelectedLocation() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEYS.location);
+    if (stored) return normalizeLocation(stored);
+  } catch (_) {}
+  return "Kharghar";
+}
+
+function setSelectedLocation(loc) {
+  const valid = normalizeLocation(loc);
+  try {
+    localStorage.setItem(STORAGE_KEYS.location, valid);
+  } catch (_) {}
+  syncLocationUI();
+  updateStickyBar();
+}
+
+function getCart() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.cart);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch (_) {
+    return {};
   }
+}
 
-  function getDishImage(dishName) {
-    const nums = getDishNums(dishName);
-    if (!nums.length) return "";
-    return `assets/dish-${nums[0]}.jpg`;
-  }
+function saveCart(cart) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+  } catch (_) {}
+  updateDishStepperDisplays();
+  updateStickyBar();
+}
 
-  function getDishTagText(dishName) {
-    const nums = getDishNums(dishName);
-    if (!nums.length) return "";
-    return nums.map((n) => `Dish #${n}`).join(" • ");
-  }
+function updateItemQty(dishId, delta) {
+  const dish = MENU_CATALOG.find((item) => item.id === dishId);
+  if (!dish) return;
+  const cart = getCart();
+  const currentQty = Number(cart[dishId] || 0);
+  const nextQty = Math.max(0, currentQty + delta);
 
-  const MENUS_BY_GROUP = {
-    kharghar: [
-      {
-        category: "Sandwiches",
-        items: [
-          ["nk-001", "Veg Toast Sandwich", 65],
-          ["nk-002", "Veg Sada Sandwich", 60],
-          ["nk-003", "Masala Toast Sandwich", 80],
-          ["nk-004", "Chocolate Toast Sandwich", 80],
-          ["nk-005", "Diet Toast Sandwich", 70],
-          ["nk-006", "Diet Paneer Toast Sandwich", 90],
-          ["nk-007", "Mayonnaise Toast Sandwich", 90],
-          ["nk-008", "Mayonnaise Cheese Toast Sandwich", 110],
-          ["nk-009", "Masala Cheese Toast Sandwich", 110],
-          ["nk-010", "Chilli Cheese Toast Sandwich", 110],
-          ["nk-011", "Open Chilli Cheese Toast Sandwich", 110],
-          ["nk-012", "Corn Toast Sandwich", 90],
-          ["nk-013", "Corn Cheese Toast Sandwich", 110],
-          ["nk-014", "Alu Butter Slice", 50],
-          ["nk-015", "Butter Bread Slice", 40],
-          ["nk-016", "Alu Chatni Toast Sandwich", 65],
-          ["nk-017", "Alu Chatni Cheese Toast Sandwich", 95],
-          ["nk-018", "Jam Butter Toast Sandwich", 60],
-          ["nk-019", "Jam Cheese Toast Sandwich", 80],
-          ["nk-020", "Only Cheese Butter Toast Sandwich", 90],
-          ["nk-021", "Veg Sada Cheese Sandwich", 80],
-          ["nk-022", "Veg Cheese Toast Sandwich", 85]
-        ]
-      },
-      {
-        category: "Jumbo Grilled Sandwiches",
-        items: [
-          ["nk-023", "Veg Cheese Grilled Sandwich", 170],
-          ["nk-024", "Veg Mayo Cheese Grilled Sandwich", 180],
-          ["nk-025", "Chilli Cheese Grill Sandwich", 180],
-          ["nk-026", "Veg Masala Cheese Grilled Sandwich", 180],
-          ["nk-027", "Mushroom Cheese Grill Sandwich", 190],
-          ["nk-028", "Corn Cheese Grill Sandwich", 190],
-          ["nk-029", "Veg Mayo Masala Cheese Grill", 200],
-          ["nk-030", "Chilli Paneer Cheese Grill Sandwich", 200],
-          ["nk-031", "Diwani Cheese Grill Sandwich", 230],
-          ["nk-032", "Smokey Charcoal Cheese Grill", 230],
-          ["nk-033", "Tandoori Paneer Cheese Grill", 210],
-          ["nk-034", "Veg Grill (without Cheese)", 160],
-          ["nk-035", "Diet Grill Sandwich", 160],
-          ["nk-036", "Diet Paneer Grill Sandwich", 190]
-        ]
-      },
-      {
-        category: "Mini Grilled Sandwiches",
-        items: [
-          ["nk-037", "Mini Veg Cheese Grilled Sandwich", 140],
-          ["nk-038", "Mini Veg Mayo Cheese Grilled Sand.", 150],
-          ["nk-039", "Mini Chilli Cheese Grill Sandwich", 150],
-          ["nk-040", "Mini Veg Masala Cheese Grilled Sand.", 150],
-          ["nk-041", "Mini Mushroom Cheese Grill Sand.", 160],
-          ["nk-042", "Mini Corn Cheese Grill Sandwich", 160],
-          ["nk-043", "Mini Veg Mayo Masala Cheese Grill", 170],
-          ["nk-044", "Mini Chilli Paneer Cheese Grill Sand.", 170],
-          ["nk-045", "Mini Diwani Cheese Grill Sandwich", 200],
-          ["nk-046", "Mini Smokey Charcoal Cheese Grill", 200],
-          ["nk-047", "Mini Tandoori Paneer Cheese Grill", 180],
-          ["nk-048", "Mini Veg Grill (without Cheese)", 130],
-          ["nk-049", "Mini Diet Grill Sandwich", 130],
-          ["nk-050", "Mini Diet Paneer Grill Sandwich", 160]
-        ]
-      },
-      {
-        category: "Special Pizza",
-        items: [
-          ["nk-051", "Veg Cheese Pizza", 160],
-          ["nk-052", "Mediterranean Cheese Pizza", 190],
-          ["nk-053", "Veg Paneer Cheese Pizza", 190],
-          ["nk-054", "Mushroom Cheese Pizza", 190],
-          ["nk-055", "Corn Cheese Pizza", 190],
-          ["nk-056", "Mushroom Paneer Cheese Pizza", 210],
-          ["nk-057", "Corn Paneer Cheese Pizza", 210],
-          ["nk-058", "Mayonnaise Paneer Cheese Pizza", 210],
-          ["nk-059", "Only Cheese Pizza", 150],
-          ["nk-060", "Only Paneer Cheese Pizza", 170]
-        ]
-      },
-      {
-        category: "Panini",
-        items: [
-          ["nk-061", "Veg Cheese Panini", 150],
-          ["nk-062", "Mexican Cheese Panini", 160],
-          ["nk-063", "Corn Cheese Panini", 160],
-          ["nk-064", "Paneer Tikka Panini", 180],
-          ["nk-065", "Tandoori Paneer Panini", 180],
-          ["nk-066", "Mushroom Panini", 180],
-          ["nk-067", "Diwani Panini", 200],
-          ["nk-068", "Smokey Charcoal Panini", 200]
-        ]
-      },
-      {
-        category: "Add Ons",
-        items: [
-          ["nk-069", "Extra Cheese", 40],
-          ["nk-070", "Extra Mayonnaise", 40],
-          ["nk-071", "Extra Wafer", 40],
-          ["nk-072", "Wafer with Cheese", 80],
-          ["nk-073", "Melting Cheese", 80]
-        ]
-      },
-      {
-        category: "Chaat",
-        items: [
-          ["nk-074", "Pani Puri", 45],
-          ["nk-075", "Sev Puri", 60],
-          ["nk-076", "Bhel Puri", 60],
-          ["nk-077", "Kachori Sev Puri", 70],
-          ["nk-078", "Kachori Bhel Puri", 70],
-          ["nk-079", "Dry Bhel Puri", 60],
-          ["nk-080", "Dahi Bhel Puri", 70],
-          ["nk-081", "Cheese Sev Puri", 80],
-          ["nk-082", "Cheese Bhel Puri", 80],
-          ["nk-083", "Ragada Masala Puri", 60],
-          ["nk-084", "Dahi Ragada Puri", 70],
-          ["nk-085", "Dahi Batata Puri", 70],
-          ["nk-086", "Ragada Pattice", 70],
-          ["nk-087", "Dahi Papdi Chaat", 80],
-          ["nk-088", "Sukha Masala Puri", 45]
-        ]
-      },
-      {
-        category: "Garlic Bread",
-        items: [
-          ["nk-089", "Garlic Bread", 120],
-          ["nk-090", "Cheese Garlic Bread", 140],
-          ["nk-091", "Corn Cheese Garlic Bread", 150],
-          ["nk-092", "Mushroom Cheese Garlic Bread", 160],
-          ["nk-093", "Paneer Cheese Garlic Bread", 170],
-          ["nk-094", "Pizza Style Garlic Bread", 170]
-        ]
-      },
-      {
-        category: "Mocktail",
-        items: [
-          ["nk-095", "Mint Mojito", 110],
-          ["nk-096", "Watermelon Mojito", 110],
-          ["nk-097", "Blue Curacao", 110],
-          ["nk-098", "Kala Khata", 110],
-          ["nk-099", "Chilli Guava", 110],
-          ["nk-100", "Masala Lemonade", 110],
-          ["nk-101", "Iced Lemon Tea", 110],
-          ["nk-102", "Peach Lemon Tea", 110]
-        ]
-      },
-      {
-        category: "Juice",
-        items: [
-          ["nk-103", "Mosambi Juice", 110],
-          ["nk-104", "Orange Juice", 110],
-          ["nk-105", "Watermelon Juice", 110],
-          ["nk-106", "Pineapple Juice", 110],
-          ["nk-107", "Kiwi Juice", 170],
-          ["nk-108", "Mango Juice", 170],
-          ["nk-109", "Litchi Juice", 170],
-          ["nk-110", "Kala Jamun Juice", 170],
-          ["nk-111", "Strawberry Juice", 170]
-        ]
-      },
-      {
-        category: "Milkshake",
-        items: [
-          ["nk-112", "Mango Milkshake", 180],
-          ["nk-113", "Strawberry Milkshake", 180],
-          ["nk-114", "Sitafal Milkshake", 180],
-          ["nk-115", "Chikoo Milkshake", 150],
-          ["nk-116", "Chikoo Chocolate Milkshake", 170],
-          ["nk-117", "Rose Milkshake", 150],
-          ["nk-118", "Cold Coffee", 150],
-          ["nk-119", "Chocolate Milkshake", 150],
-          ["nk-120", "Oreo Milkshake", 150],
-          ["nk-121", "Coconut Milkshake", 170]
-        ]
-      },
-      {
-        category: "Popping Bobas",
-        items: [
-          ["nk-122", "Blueberry Boba", 210],
-          ["nk-123", "Chocolate Boba", 210],
-          ["nk-124", "Litchi Boba", 210],
-          ["nk-125", "Mango Boba", 210],
-          ["nk-126", "Kiwi Boba", 210],
-          ["nk-127", "Strawberry Boba", 210],
-          ["nk-128", "Peach Boba", 210],
-          ["nk-129", "Coffee Jelly Shake", 210]
-        ]
-      },
-      {
-        category: "Falooda",
-        items: [
-          ["nk-130", "Rose Falooda", 190],
-          ["nk-131", "Mango Falooda", 220],
-          ["nk-132", "Strawberry Falooda", 220]
-        ]
-      },
-      {
-        category: "Brownie",
-        items: [
-          ["nk-133", "Double Chocolate Brownie", 90],
-          ["nk-134", "Nutty Walnut Brownie", 90],
-          ["nk-135", "Molten Choco Lava Brownie", 90]
-        ]
-      }
-    ],
-    ulwe: [
-      {
-        category: "Sandwiches",
-        items: [
-          ["ul-001", "Veg Toast Sandwich", 80],
-          ["ul-002", "Veg Sada Sandwich", 70],
-          ["ul-003", "Masala Toast Sandwich", 90],
-          ["ul-004", "Chocolate Toast Sandwich", 90],
-          ["ul-005", "Diet Toast Sandwich", 80],
-          ["ul-006", "Diet Paneer Toast Sandwich", 100],
-          ["ul-007", "Mayonnaise Toast Sandwich", 100],
-          ["ul-008", "Mayonnaise Cheese Toast Sandwich", 120],
-          ["ul-009", "Masala Cheese Toast Sandwich", 120],
-          ["ul-010", "Chilli Cheese Toast Sandwich", 120],
-          ["ul-011", "Open Chilli Cheese Toast Sandwich", 120],
-          ["ul-012", "Corn Toast Sandwich", 100],
-          ["ul-013", "Corn Cheese Toast Sandwich", 125],
-          ["ul-014", "Alu Butter Slice", 60],
-          ["ul-015", "Butter Bread Slice", 50],
-          ["ul-016", "Alu Chatni Toast Sandwich", 80],
-          ["ul-017", "Alu Chatni Cheese Toast Sandwich", 100],
-          ["ul-018", "Jam Butter Toast Sandwich", 70],
-          ["ul-019", "Jam Cheese Toast Sandwich", 90],
-          ["ul-020", "Only Cheese Butter Toast Sandwich", 100],
-          ["ul-021", "Veg Sada Cheese Sandwich", 90],
-          ["ul-022", "Veg Cheese Toast Sandwich", 100]
-        ]
-      },
-      {
-        category: "Jumbo Grilled Sandwiches",
-        items: [
-          ["ul-023", "Veg Cheese Grilled Sandwich", 190],
-          ["ul-024", "Veg Mayo Cheese Grilled Sandwich", 200],
-          ["ul-025", "Chilli Cheese Grilled Sandwich", 200],
-          ["ul-026", "Veg Masala Cheese Grilled Sandwich", 200],
-          ["ul-027", "Mushroom Cheese Grilled Sandwich", 210],
-          ["ul-028", "Corn Cheese Grilled Sandwich", 210],
-          ["ul-029", "Veg Mayo Masala Cheese Grilled Sandwich", 220],
-          ["ul-030", "Chilli Paneer Cheese Grilled Sandwich", 220],
-          ["ul-031", "Diwani Cheese Grilled Sandwich", 250],
-          ["ul-032", "Smokey Charcoal Cheese Grilled Sandwich", 250],
-          ["ul-033", "Tandoori Paneer Cheese Grilled Sandwich", 230],
-          ["ul-034", "Veg Grilled Sandwich (without Cheese)", 180],
-          ["ul-035", "Diet Grilled Sandwich", 180],
-          ["ul-036", "Diet Paneer Grilled Sandwich", 210]
-        ]
-      },
-      {
-        category: "Mini Grilled Sandwiches",
-        items: [
-          ["ul-037", "Mini Veg Cheese Grilled Sandwich", 160],
-          ["ul-038", "Mini Veg Mayo Cheese Grilled Sandwich", 170],
-          ["ul-039", "Mini Chilli Cheese Grilled Sandwich", 170],
-          ["ul-040", "Mini Veg Masala Cheese Grilled Sandwich", 160],
-          ["ul-041", "Mini Mushroom Cheese Grilled Sandwich", 180],
-          ["ul-042", "Mini Corn Cheese Grilled Sandwich", 180],
-          ["ul-043", "Mini Veg Mayo Masala Cheese Grilled Sandwich", 190],
-          ["ul-044", "Mini Chilli Paneer Cheese Grilled Sandwich", 180],
-          ["ul-045", "Mini Diwani Cheese Grilled Sandwich", 220],
-          ["ul-046", "Mini Smokey Charcoal Cheese Grilled Sandwich", 220],
-          ["ul-047", "Mini Tandoori Paneer Cheese Grilled Sandwich", 200],
-          ["ul-048", "Mini Veg Grilled Sandwich (without Cheese)", 150],
-          ["ul-049", "Mini Diet Grilled Sandwich", 150],
-          ["ul-050", "Mini Diet Paneer Grilled Sandwich", 180]
-        ]
-      },
-      {
-        category: "Pizzas",
-        items: [
-          ["ul-051", "Veg Cheese Pizza", 180],
-          ["ul-052", "Veg Paneer Cheese Pizza", 210],
-          ["ul-053", "Mushroom Cheese Pizza", 210],
-          ["ul-054", "Corn Cheese Pizza", 210],
-          ["ul-055", "Mushroom Paneer Cheese Pizza", 230],
-          ["ul-056", "Corn Paneer Cheese Pizza", 230],
-          ["ul-057", "Mayonnaise Paneer Cheese Pizza", 230],
-          ["ul-058", "Only Cheese Pizza", 170],
-          ["ul-059", "Only Paneer Cheese Pizza", 190]
-        ]
-      },
-      {
-        category: "Multigrain Panini",
-        items: [
-          ["ul-060", "Veg Cheese Panini", 170],
-          ["ul-061", "Mexican Cheese Panini", 180],
-          ["ul-062", "Corn Cheese Panini", 180],
-          ["ul-063", "Paneer Tikka Panini", 200],
-          ["ul-064", "Tandoori Paneer Panini", 200],
-          ["ul-065", "Mushroom Panini", 200],
-          ["ul-066", "Diwani Panini", 220],
-          ["ul-067", "Smokey Charcoal Panini", 220]
-        ]
-      },
-      {
-        category: "Chaat",
-        items: [
-          ["ul-068", "Pani Puri", 50],
-          ["ul-069", "Sev Puri", 70],
-          ["ul-070", "Bhel Puri", 70],
-          ["ul-071", "Kachori Sev Puri", 80],
-          ["ul-072", "Kachori Bhel Puri", 80],
-          ["ul-073", "Dry Bhel Puri", 70],
-          ["ul-074", "Dahi Bhel Puri", 80],
-          ["ul-075", "Cheese Sev Puri", 100],
-          ["ul-076", "Cheese Bhel Puri", 100],
-          ["ul-077", "Ragada Masala Puri", 70],
-          ["ul-078", "Dahi Ragada Puri", 80],
-          ["ul-079", "Dahi Batata Puri", 80],
-          ["ul-080", "Ragada Pattice", 80],
-          ["ul-081", "Dahi Papdi Chaat", 90],
-          ["ul-082", "Sukha Masala Puri", 60]
-        ]
-      },
-      {
-        category: "Garlic Bread",
-        items: [
-          ["ul-083", "Garlic Bread", 140],
-          ["ul-084", "Cheese Garlic Bread", 160],
-          ["ul-085", "Corn Cheese Garlic Bread", 170],
-          ["ul-086", "Mushroom Cheese Garlic Bread", 180],
-          ["ul-087", "Paneer Cheese Garlic Bread", 190],
-          ["ul-088", "Pizza Style Garlic Bread", 190]
-        ]
-      },
-      {
-        category: "Fries",
-        items: [
-          ["ul-089", "Salted Fries", 150],
-          ["ul-090", "Peri Peri Fries", 170],
-          ["ul-091", "Chessy Fries", 250],
-          ["ul-092", "Peri Peri Cheesey Fries", 200],
-          ["ul-093", "Banana Fries (jain)", 200]
-        ]
-      },
-      {
-        category: "Maggie",
-        items: [
-          ["ul-094", "Plain Maggi", 70],
-          ["ul-095", "Masala Maggi", 80],
-          ["ul-096", "Schewzan Maggi", 100],
-          ["ul-097", "Peri Peri Cheese Maggi", 120],
-          ["ul-098", "Cheese Masala Maggi", 120]
-        ]
-      },
-      {
-        category: "Penne Pasta",
-        items: [
-          ["ul-099", "Aglio Olio Pasta", 190],
-          ["ul-100", "Red Sauce Pasta", 200],
-          ["ul-101", "White Sauce Pasta", 210],
-          ["ul-102", "Pink Sauce Pasta", 230],
-          ["ul-103", "Peri Peri Fries Pasta", 250]
-        ]
-      },
-      {
-        category: "Nachos",
-        items: [
-          ["ul-104", "Jalapeno Nachos", 180],
-          ["ul-105", "Peri Peri Nachos", 180],
-          ["ul-106", "Cheese & Herbs Nachos", 200]
-        ]
-      },
-      {
-        category: "Brownie",
-        items: [
-          ["ul-107", "Nutty Walnut Brownie", 120],
-          ["ul-108", "Brownie With Ice Cream", 150],
-          ["ul-109", "Molten Choco Lava Brownie", 120]
-        ]
-      },
-      {
-        category: "Buns",
-        items: [
-          ["ul-110", "Bun Maska", 50],
-          ["ul-111", "Bun Maska Jam", 70],
-          ["ul-112", "Nutella Bun", 80]
-        ]
-      },
-      {
-        category: "Mocktails",
-        items: [
-          ["ul-113", "Mint Mojito", 130],
-          ["ul-114", "Watermelon Mojito", 130],
-          ["ul-115", "Blue Curacao", 130],
-          ["ul-116", "Kala Khata", 130],
-          ["ul-117", "Chilli Guava", 130],
-          ["ul-118", "Masala Lemonade", 130],
-          ["ul-119", "Iced Lemon Tea", 130],
-          ["ul-120", "Peach Lemon Tea", 130]
-        ]
-      },
-      {
-        category: "Hot Beverages",
-        items: [
-          ["ul-121", "Adrak Tea", 60],
-          ["ul-122", "Elaichi Tea", 70],
-          ["ul-123", "Black Tea", 50],
-          ["ul-124", "Lemon Black Tea", 70],
-          ["ul-125", "Lemon Black Tea (with Honey Extra)", 10],
-          ["ul-126", "Blue Tea", 70],
-          ["ul-127", "Rose Tea", 70],
-          ["ul-128", "Ukala", 70],
-          ["ul-129", "Black Coffee", 60],
-          ["ul-130", "Hot Coffee", 70],
-          ["ul-131", "Hot Chocolate", 90]
-        ]
-      },
-      {
-        category: "Juice and Shakes",
-        items: [
-          ["ul-132", "Mango Juice", 180],
-          ["ul-133", "Kala Jamun Juice", 180],
-          ["ul-134", "Mango Milkshake", 200],
-          ["ul-135", "Strawberry Milkshake", 200],
-          ["ul-136", "Sitafal Milkshake", 200],
-          ["ul-137", "Chikoo Milkshake", 170],
-          ["ul-138", "Chikoo Chocolate Milkshake", 190],
-          ["ul-139", "Rose Milkshake", 170],
-          ["ul-140", "Cold Coffee", 170],
-          ["ul-141", "Chocolate Milkshake", 170],
-          ["ul-142", "Oreo Milkshake", 170]
-        ]
-      },
-      {
-        category: "Popping Bobas",
-        items: [
-          ["ul-143", "Blueberry Boba", 230],
-          ["ul-144", "Chocolate Boba", 230],
-          ["ul-145", "Strawberry Boba", 230]
-        ]
-      }
-    ]
-  };
-
-  const LOC_KEY = "gupta_selected_location";
-  const CART_KEY = "gupta_cart_by_location";
-
-  function getLoc() {
-    const saved = localStorage.getItem(LOC_KEY);
-    return OUTLET_META[saved] ? saved : "Nerul";
-  }
-
-  function setLoc(loc) {
-    if (!OUTLET_META[loc]) return;
-    localStorage.setItem(LOC_KEY, loc);
-    refreshAll();
-  }
-
-  function readCarts() {
-    try {
-      return JSON.parse(localStorage.getItem(CART_KEY) || "{}");
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function getCartForLoc(loc) {
-    const carts = readCarts();
-    return carts[loc] || {};
-  }
-
-  function changeQty(itemId, delta) {
-    const loc = getLoc();
-    const carts = readCarts();
-    if (!carts[loc]) carts[loc] = {};
-    const next = (carts[loc][itemId] || 0) + delta;
-    if (next <= 0) {
-      delete carts[loc][itemId];
-    } else {
-      carts[loc][itemId] = next;
-    }
-    localStorage.setItem(CART_KEY, JSON.stringify(carts));
-    renderDishes();
-    renderSummary();
-  }
-
-  function findDish(groupKey, itemId) {
-    const cats = MENUS_BY_GROUP[groupKey] || [];
-    for (let c = 0; c < cats.length; c++) {
-      const list = cats[c].items;
-      for (let i = 0; i < list.length; i++) {
-        if (list[i][0] === itemId) {
-          return { id: list[i][0], name: list[i][1], price: list[i][2] };
-        }
-      }
-    }
-    return null;
-  }
-
-  function getBreakdown(loc) {
-    const meta = OUTLET_META[loc];
-    const cart = getCartForLoc(loc);
-    const items = [];
-    let count = 0;
-    let total = 0;
-
-    Object.keys(cart).forEach((id) => {
-      const qty = Number(cart[id]) || 0;
-      const dish = findDish(meta.menuGroup, id);
-      if (dish && qty > 0) {
-        const sub = dish.price * qty;
-        items.push({ id: dish.id, name: dish.name, price: dish.price, qty: qty, subtotal: sub });
-        count += qty;
-        total += sub;
-      }
-    });
-
-    return { loc, meta, items, count, total };
-  }
-
-  function renderDishes() {
-    const container = document.getElementById("menu-items-container");
-    if (!container) return;
-
-    const loc = getLoc();
-    const meta = OUTLET_META[loc];
-    const cart = getCartForLoc(loc);
-    const cats = MENUS_BY_GROUP[meta.menuGroup] || [];
-
-    container.innerHTML = "";
-
-    cats.forEach((cat) => {
-      const block = document.createElement("div");
-      block.className = "menu-section-block";
-
-      const h3 = document.createElement("h3");
-      h3.className = "menu-category-heading";
-      h3.textContent = cat.category;
-      block.appendChild(h3);
-
-      const grid = document.createElement("div");
-      grid.className = "dish-price-grid";
-
-      cat.items.forEach(([id, name, price]) => {
-        const qty = cart[id] || 0;
-        const dishImgSrc = getDishImage(name);
-        const dishTag = getDishTagText(name);
-
-        const card = document.createElement("div");
-        card.className = "dish-price-card";
-        card.style.display = "flex";
-        card.style.alignItems = "center";
-        card.style.justifyContent = "space-between";
-        card.style.gap = "12px";
-
-        const leftWrap = document.createElement("div");
-        leftWrap.style.display = "flex";
-        leftWrap.style.alignItems = "center";
-        leftWrap.style.gap = "12px";
-
-        if (dishImgSrc) {
-          const thumb = document.createElement("img");
-          thumb.src = dishImgSrc;
-          thumb.alt = name;
-          thumb.loading = "lazy";
-          thumb.style.width = "64px";
-          thumb.style.height = "64px";
-          thumb.style.objectFit = "cover";
-          thumb.style.borderRadius = "10px";
-          thumb.style.flexShrink = "0";
-          thumb.onerror = function () {
-            this.remove();
-          };
-          leftWrap.appendChild(thumb);
-        }
-
-        const info = document.createElement("div");
-        info.className = "dish-info";
-
-        const nameRow = document.createElement("div");
-        nameRow.className = "veg-dish-name";
-        nameRow.textContent = name;
-
-        const priceEl = document.createElement("div");
-        priceEl.className = "dish-price-tag";
-        priceEl.textContent = `₹${price}`;
-
-        info.appendChild(nameRow);
-        if (dishTag) {
-          const tagEl = document.createElement("div");
-          tagEl.style.fontSize = "0.75rem";
-          tagEl.style.fontWeight = "800";
-          tagEl.style.color = "#b45309";
-          tagEl.textContent = dishTag;
-          info.appendChild(tagEl);
-        }
-        info.appendChild(priceEl);
-
-        leftWrap.appendChild(info);
-
-        const stepper = document.createElement("div");
-        stepper.className = "qty-stepper";
-
-        const minusBtn = document.createElement("button");
-        minusBtn.type = "button";
-        minusBtn.className = "qty-btn";
-        minusBtn.textContent = "−";
-        minusBtn.setAttribute("aria-label", `Decrease ${name}`);
-        minusBtn.addEventListener("click", () => changeQty(id, -1));
-
-        const countSpan = document.createElement("span");
-        countSpan.className = "qty-count";
-        countSpan.textContent = String(qty);
-
-        const plusBtn = document.createElement("button");
-        plusBtn.type = "button";
-        plusBtn.className = "qty-btn plus";
-        plusBtn.textContent = "+";
-        plusBtn.setAttribute("aria-label", `Increase ${name}`);
-        plusBtn.addEventListener("click", () => changeQty(id, 1));
-
-        stepper.appendChild(minusBtn);
-        stepper.appendChild(countSpan);
-        stepper.appendChild(plusBtn);
-
-        card.appendChild(leftWrap);
-        card.appendChild(stepper);
-        grid.appendChild(card);
-      });
-
-      block.appendChild(grid);
-      container.appendChild(block);
-    });
-  }
-
-  function renderPdf() {
-    const loc = getLoc();
-    const meta = OUTLET_META[loc];
-    const iframe = document.getElementById("menu-pdf-frame");
-    const link = document.getElementById("open-pdf-direct");
-    const label = document.getElementById("active-pdf-outlet");
-
-    if (iframe) iframe.src = meta.pdfFile;
-    if (link) link.href = meta.pdfFile;
-    if (label) label.textContent = `${meta.label} (${meta.menuNote})`;
-  }
-
-  function renderSummary() {
-    const loc = getLoc();
-    const { items, count, total } = getBreakdown(loc);
-    const barEl = document.getElementById("bar-order-summary");
-    if (barEl) {
-      barEl.innerHTML = `<strong>${loc}</strong> • ${count} item${count === 1 ? "" : "s"} • <strong>₹${total}</strong>`;
-    }
-
-    const detailEl = document.getElementById("selected-items-preview");
-    if (detailEl) {
-      if (!items.length) {
-        detailEl.innerHTML = `<p style="opacity:0.75;">No items added yet for <strong>${loc}</strong>.</p>`;
-      } else {
-        detailEl.innerHTML = items
-          .map((it) => {
-            const tag = getDishTagText(it.name);
-            const tagLabel = tag ? ` [${tag}]` : "";
-            return `<div style="padding:4px 0; border-bottom:1px solid #e6d8c5;">${it.qty}x <strong>${it.name}</strong>${tagLabel} — ₹${it.subtotal}</div>`;
-          })
-          .join("");
-      }
-    }
-  }
-
-  function buildMessage(opts) {
-    const loc = opts && opts.loc ? opts.loc : getLoc();
-    const { items, total } = getBreakdown(loc);
-    const customerName = (opts && opts.customerName) || "";
-    const customerAddress = (opts && opts.customerAddress) || "";
-    const paymentNote = (opts && opts.paymentNote) || "";
-
-    const lines = [`*New Order — Gupta Sandwich (${loc} Outlet)*`, ""];
-    if (items.length > 0) {
-      items.forEach((it) => {
-        const tag = getDishTagText(it.name);
-        const tagLabel = tag ? ` (${tag})` : "";
-        lines.push(`• ${it.qty}x ${it.name}${tagLabel} — ₹${it.subtotal}`);
-      });
-      lines.push("", `*Total Bill: ₹${total}*`);
-    } else {
-      lines.push("• (No items selected yet)");
-    }
-    if (paymentNote) lines.push(`Payment Method: ${paymentNote}`);
-    lines.push(`Customer Name: ${customerName}`);
-    lines.push(`Delivery Address / Pickup: ${customerAddress}`);
-    return lines.join("\n");
-  }
-
-  function sendWhatsApp(opts) {
-    const loc = opts && opts.loc ? opts.loc : getLoc();
-    const phone = OUTLET_META[loc].phone;
-    const text = encodeURIComponent(buildMessage(opts));
-    window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
-  }
-
-  function refreshAll() {
-    const loc = getLoc();
-    document.querySelectorAll("[data-select-location]").forEach((btn) => {
-      const match = btn.getAttribute("data-select-location") === loc;
-      btn.classList.toggle("active", match);
-      btn.setAttribute("aria-pressed", String(match));
-    });
-
-    const locLabel = document.getElementById("current-location-label");
-    if (locLabel) locLabel.textContent = loc;
-
-    renderDishes();
-    renderPdf();
-    renderSummary();
-  }
-
-  function bindLocationButtons() {
-    document.querySelectorAll("[data-select-location]").forEach((btn) => {
-      if (btn.dataset.boundLoc === "1") return;
-      btn.dataset.boundLoc = "1";
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const targetLoc = btn.getAttribute("data-select-location");
-        setLoc(targetLoc);
-      });
-    });
-  }
-
-  function init() {
-    bindLocationButtons();
-    refreshAll();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+  if (nextQty === 0) {
+    delete cart[dishId];
   } else {
-    init();
+    cart[dishId] = nextQty;
+  }
+  saveCart(cart);
+}
+
+function getOrderSummary() {
+  const cart = getCart();
+  let totalItems = 0;
+  let totalAmount = 0;
+  const lines = [];
+
+  MENU_CATALOG.forEach((dish) => {
+    const qty = Number(cart[dish.id] || 0);
+    if (qty > 0) {
+      const lineTotal = qty * dish.price;
+      totalItems += qty;
+      totalAmount += lineTotal;
+      lines.push(`${dish.code} ${dish.name} x${qty} = ₹${lineTotal}`);
+    }
+  });
+
+  return { totalItems, totalAmount, lines };
+}
+
+function getOutletPhone(location = getSelectedLocation()) {
+  const key = normalizeLocation(location);
+  const info = OUTLET_NUMBERS[key] || OUTLET_NUMBERS.Kharghar;
+  const digits = String(info.primary || "").replace(/\D/g, "");
+  return digits.length >= 10 ? digits : "919920294267";
+}
+
+function buildWhatsAppUrl(extraDetails = {}) {
+  const location = normalizeLocation(extraDetails.location || getSelectedLocation());
+  const phone = getOutletPhone(location);
+  const { lines, totalAmount } = getOrderSummary();
+
+  const customerName = (extraDetails.customerName || "").trim();
+  const customerAddress = (extraDetails.customerAddress || "").trim();
+  const customerNote = (extraDetails.customerNote || "").trim();
+
+  const parts = [
+    `Hello Gupta Sandwich & Snacks Corner (${location}),`,
+    "I would like to place an order:",
+    lines.length ? lines.join("\n") : "Inquiry / Custom Order",
+    totalAmount > 0 ? `Order Total: ₹${totalAmount}` : "",
+    "Payment Method: Cash on Delivery",
+    customerName ? `Name: ${customerName}` : "",
+    customerAddress ? `Address: ${customerAddress}` : "",
+    customerNote ? `Note: ${customerNote}` : ""
+  ].filter(Boolean);
+
+  return `https://wa.me/${phone}?text=${encodeURIComponent(parts.join("\n"))}`;
+}
+
+function syncLocationUI() {
+  const current = getSelectedLocation();
+  document.querySelectorAll("[data-location-btn], .loc-btn").forEach((btn) => {
+    const btnLoc = normalizeLocation(btn.dataset.location || btn.textContent);
+    btn.classList.toggle("active", btnLoc === current);
+    btn.setAttribute("aria-pressed", String(btnLoc === current));
+  });
+
+  document.querySelectorAll("[data-active-outlet-label]").forEach((el) => {
+    el.textContent = current;
+  });
+
+  document.querySelectorAll("[data-active-outlet-phone]").forEach((el) => {
+    const info = OUTLET_NUMBERS[current] || OUTLET_NUMBERS.Kharghar;
+    el.textContent = info.display;
+  });
+
+  const locationSelect = document.getElementById("contact-outlet");
+  if (locationSelect && !locationSelect.dataset.userTouched) {
+    locationSelect.value = current;
+  }
+}
+
+function updateDishStepperDisplays() {
+  const cart = getCart();
+  MENU_CATALOG.forEach((dish) => {
+    const countEl = document.querySelector(`[data-qty-for="${dish.id}"]`);
+    if (countEl) {
+      countEl.textContent = String(Number(cart[dish.id] || 0));
+    }
+  });
+}
+
+function renderMenuSections() {
+  const container = document.getElementById("menu-dynamic-container");
+  if (!container) return;
+
+  const categories = [...new Set(MENU_CATALOG.map((item) => item.category))];
+  container.innerHTML = categories
+    .map((category) => {
+      const items = MENU_CATALOG.filter((item) => item.category === category);
+      const cardsHtml = items
+        .map(
+          (dish) => `
+          <article class="dish-price-card" data-dish-id="${dish.id}">
+            <div class="dish-info">
+              <div class="veg-dish-name">
+                <span class="veg-dot" aria-label="Pure Veg"></span>
+                <span>${dish.code} ${dish.name}</span>
+              </div>
+              <div class="dish-price-tag">₹${dish.price}</div>
+            </div>
+            <div class="qty-stepper" aria-label="Quantity for ${dish.name}">
+              <button type="button" class="qty-btn minus" data-action="dec" data-id="${dish.id}" aria-label="Decrease ${dish.name}">−</button>
+              <span class="qty-count" data-qty-for="${dish.id}">0</span>
+              <button type="button" class="qty-btn plus" data-action="inc" data-id="${dish.id}" aria-label="Increase ${dish.name}">+</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      return `
+        <section class="menu-section-block">
+          <h3 class="menu-category-heading">${category}</h3>
+          <div class="dish-price-grid">${cardsHtml}</div>
+        </section>
+      `;
+    })
+    .join("");
+
+  updateDishStepperDisplays();
+}
+
+function renderGalleryGrid() {
+  const gallery = document.getElementById("gallery-28-grid");
+  if (!gallery) return;
+
+  gallery.innerHTML = MENU_CATALOG.map(
+    (dish) => `
+      <div class="photo-tile">
+        <img src="${dish.img}" alt="${dish.code} ${dish.name}" loading="lazy" onerror="this.src='assets/logo.jpg'" />
+      </div>
+    `
+  ).join("");
+}
+
+function updateStickyBar() {
+  const bar = document.getElementById("sticky-order-bar");
+  if (!bar) return;
+
+  const location = getSelectedLocation();
+  const { totalItems, totalAmount } = getOrderSummary();
+
+  const summaryEl = document.getElementById("sticky-order-summary");
+  const waBtn = document.getElementById("sticky-whatsapp-btn");
+
+  if (summaryEl) {
+    summaryEl.textContent =
+      totalItems > 0
+        ? `${location} • ${totalItems} item${totalItems > 1 ? "s" : ""} • ₹${totalAmount} • Cash on Delivery`
+        : `${location} • Select items or order via WhatsApp • Cash on Delivery`;
   }
 
-  window.getSelectedLocation = getLoc;
-  window.setSelectedLocation = setLoc;
-  window.sendWhatsAppOrder = sendWhatsApp;
-})();
+  if (waBtn) {
+    waBtn.href = buildWhatsAppUrl({ location });
+  }
+}
+
+function initReviewModal() {
+  const modal = document.getElementById("quick-review-modal");
+  const openBtns = document.querySelectorAll("[data-open-review-modal]");
+  const closeBtn = document.getElementById("close-review-modal");
+  const stars = document.querySelectorAll("[data-star-value]");
+  const ratingText = document.getElementById("review-rating-status");
+  const submitBtn = document.getElementById("submit-review-btn");
+
+  if (!modal) return;
+
+  let selectedRating = Number(localStorage.getItem(STORAGE_KEYS.rating) || 5);
+
+  const paintStars = (val) => {
+    selectedRating = val;
+    stars.forEach((btn) => {
+      const n = Number(btn.dataset.starValue);
+      btn.classList.toggle("active", n <= val);
+    });
+    if (ratingText) {
+      ratingText.textContent = `Selected rating: ${val} out of 5 stars`;
+    }
+  };
+
+  paintStars(selectedRating);
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    });
+  }
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  stars.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      paintStars(Number(btn.dataset.starValue));
+    });
+  });
+
+  if (submitBtn) {
+    submitBtn.addEventListener("click", () => {
+      try {
+        localStorage.setItem(STORAGE_KEYS.rating, String(selectedRating));
+      } catch (_) {}
+      const noteInput = document.getElementById("review-quick-note");
+      const note = noteInput ? noteInput.value.trim() : "";
+      const loc = getSelectedLocation();
+      const phone = getOutletPhone(loc);
+      const msg = [
+        `Hello Gupta Sandwich & Snacks Corner (${loc}),`,
+        `Rating: ${selectedRating}/5 Stars`,
+        note ? `Feedback: ${note}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    });
+  }
+}
+
+function initContactForm() {
+  const form = document.getElementById("whatsapp-order-form");
+  const outletSelect = document.getElementById("contact-outlet");
+
+  if (outletSelect) {
+    outletSelect.value = getSelectedLocation();
+    outletSelect.addEventListener("change", () => {
+      outletSelect.dataset.userTouched = "true";
+      setSelectedLocation(outletSelect.value);
+    });
+  }
+
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const chosenOutlet = normalizeLocation(outletSelect ? outletSelect.value : getSelectedLocation());
+    setSelectedLocation(chosenOutlet);
+
+    const customerName = document.getElementById("customer-name")?.value || "";
+    const customerAddress = document.getElementById("customer-address")?.value || "";
+    const customerNote = document.getElementById("customer-note")?.value || "";
+
+    const url = buildWhatsAppUrl({
+      location: chosenOutlet,
+      customerName,
+      customerAddress,
+      customerNote
+    });
+
+    window.open(url, "_blank", "noopener");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-location-btn], .loc-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const loc = normalizeLocation(btn.dataset.location || btn.textContent);
+      setSelectedLocation(loc);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    const actionBtn = e.target.closest("[data-action][data-id]");
+    if (!actionBtn) return;
+    const id = actionBtn.dataset.id;
+    const action = actionBtn.dataset.action;
+    if (action === "inc") updateItemQty(id, 1);
+    if (action === "dec") updateItemQty(id, -1);
+  });
+
+  renderMenuSections();
+  renderGalleryGrid();
+  syncLocationUI();
+  updateStickyBar();
+  initReviewModal();
+  initContactForm();
+});
