@@ -1,671 +1,723 @@
-const OUTLET_META = {
-  Nerul: {
-    label: "Nerul",
-    menuGroup: "kharghar",
-    pdfFile: "assets/menu-kharghar.pdf",
-    menuNote: "Nerul & Kharghar Menu",
-    phone: "919702942672",
-    address: "Sector 20, Nerul, Navi Mumbai"
-  },
-  Kharghar: {
-    label: "Kharghar",
-    menuGroup: "kharghar",
-    pdfFile: "assets/menu-kharghar.pdf",
-    menuNote: "Nerul & Kharghar Menu",
-    phone: "919702942672",
-    address: "Sector 12, Kharghar, Navi Mumbai"
-  },
-  Ulwe: {
-    label: "Ulwe",
-    menuGroup: "ulwe",
-    pdfFile: "assets/menu-ulwe.pdf",
-    menuNote: "Ulwe Menu",
-    phone: "919702942672",
-    address: "Sector 19, Ulwe, Navi Mumbai"
-  }
-};
-
-const MENUS_BY_GROUP = {
-  kharghar: [
-    {
-      category: "Sandwiches",
-      items: [
-        { id: "nk-001", name: "Veg Toast Sandwich", price: 65 },
-        { id: "nk-002", name: "Veg Sada Sandwich", price: 60 },
-        { id: "nk-003", name: "Masala Toast Sandwich", price: 80 },
-        { id: "nk-004", name: "Chocolate Toast Sandwich", price: 80 },
-        { id: "nk-005", name: "Diet Toast Sandwich", price: 70 },
-        { id: "nk-006", name: "Diet Paneer Toast Sandwich", price: 90 },
-        { id: "nk-007", name: "Mayonnaise Toast Sandwich", price: 90 },
-        { id: "nk-008", name: "Mayonnaise Cheese Toast Sandwich", price: 110 },
-        { id: "nk-009", name: "Masala Cheese Toast Sandwich", price: 110 },
-        { id: "nk-010", name: "Chilli Cheese Toast Sandwich", price: 110 },
-        { id: "nk-011", name: "Open Chilli Cheese Toast Sandwich", price: 110 },
-        { id: "nk-012", name: "Corn Toast Sandwich", price: 90 },
-        { id: "nk-013", name: "Corn Cheese Toast Sandwich", price: 110 },
-        { id: "nk-014", name: "Alu Butter Slice", price: 50 },
-        { id: "nk-015", name: "Butter Bread Slice", price: 40 },
-        { id: "nk-016", name: "Alu Chatni Toast Sandwich", price: 65 },
-        { id: "nk-017", name: "Alu Chatni Cheese Toast Sandwich", price: 95 },
-        { id: "nk-018", name: "Jam Butter Toast Sandwich", price: 60 },
-        { id: "nk-019", name: "Jam Cheese Toast Sandwich", price: 80 },
-        { id: "nk-020", name: "Only Cheese Butter Toast Sandwich", price: 90 },
-        { id: "nk-021", name: "Veg Sada Cheese Sandwich", price: 80 },
-        { id: "nk-022", name: "Veg Cheese Toast Sandwich", price: 85 }
-      ]
+(function () {
+  const OUTLET_META = {
+    Nerul: {
+      label: "Nerul",
+      menuGroup: "kharghar",
+      pdfFile: "assets/menu-kharghar.pdf",
+      menuNote: "Nerul & Kharghar Menu",
+      phone: "9702942672"
     },
-    {
-      category: "Jumbo Grilled Sandwiches",
-      items: [
-        { id: "nk-023", name: "Veg Cheese Grilled Sandwich", price: 170 },
-        { id: "nk-024", name: "Veg Mayo Cheese Grilled Sandwich", price: 180 },
-        { id: "nk-025", name: "Chilli Cheese Grill Sandwich", price: 180 },
-        { id: "nk-026", name: "Veg Masala Cheese Grilled Sandwich", price: 180 },
-        { id: "nk-027", name: "Mushroom Cheese Grill Sandwich", price: 190 },
-        { id: "nk-028", name: "Corn Cheese Grill Sandwich", price: 190 },
-        { id: "nk-029", name: "Veg Mayo Masala Cheese Grill", price: 200 },
-        { id: "nk-030", name: "Chilli Paneer Cheese Grill Sandwich", price: 200 },
-        { id: "nk-031", name: "Diwani Cheese Grill Sandwich", price: 230 },
-        { id: "nk-032", name: "Smokey Charcoal Cheese Grill", price: 230 },
-        { id: "nk-033", name: "Tandoori Paneer Cheese Grill", price: 210 },
-        { id: "nk-034", name: "Veg Grill (without Cheese)", price: 160 },
-        { id: "nk-035", name: "Diet Grill Sandwich", price: 160 },
-        { id: "nk-036", name: "Diet Paneer Grill Sandwich", price: 190 }
-      ]
+    Kharghar: {
+      label: "Kharghar",
+      menuGroup: "kharghar",
+      pdfFile: "assets/menu-kharghar.pdf",
+      menuNote: "Nerul & Kharghar Menu",
+      phone: "9702942672"
     },
-    {
-      category: "Mini Grilled Sandwiches",
-      items: [
-        { id: "nk-037", name: "Mini Veg Cheese Grilled Sandwich", price: 140 },
-        { id: "nk-038", name: "Mini Veg Mayo Cheese Grilled Sand.", price: 150 },
-        { id: "nk-039", name: "Mini Chilli Cheese Grill Sandwich", price: 150 },
-        { id: "nk-040", name: "Mini Veg Masala Cheese Grilled Sand.", price: 150 },
-        { id: "nk-041", name: "Mini Mushroom Cheese Grill Sand.", price: 160 },
-        { id: "nk-042", name: "Mini Corn Cheese Grill Sandwich", price: 160 },
-        { id: "nk-043", name: "Mini Veg Mayo Masala Cheese Grill", price: 170 },
-        { id: "nk-044", name: "Mini Chilli Paneer Cheese Grill Sand.", price: 170 },
-        { id: "nk-045", name: "Mini Diwani Cheese Grill Sandwich", price: 200 },
-        { id: "nk-046", name: "Mini Smokey Charcoal Cheese Grill", price: 200 },
-        { id: "nk-047", name: "Mini Tandoori Paneer Cheese Grill", price: 180 },
-        { id: "nk-048", name: "Mini Veg Grill (without Cheese)", price: 130 },
-        { id: "nk-049", name: "Mini Diet Grill Sandwich", price: 130 },
-        { id: "nk-050", name: "Mini Diet Paneer Grill Sandwich", price: 160 }
-      ]
-    },
-    {
-      category: "Special Pizza",
-      items: [
-        { id: "nk-051", name: "Veg Cheese Pizza", price: 160 },
-        { id: "nk-052", name: "Mediterranean Cheese Pizza", price: 190 },
-        { id: "nk-053", name: "Veg Paneer Cheese Pizza", price: 190 },
-        { id: "nk-054", name: "Mushroom Cheese Pizza", price: 190 },
-        { id: "nk-055", name: "Corn Cheese Pizza", price: 190 },
-        { id: "nk-056", name: "Mushroom Paneer Cheese Pizza", price: 210 },
-        { id: "nk-057", name: "Corn Paneer Cheese Pizza", price: 210 },
-        { id: "nk-058", name: "Mayonnaise Paneer Cheese Pizza", price: 210 },
-        { id: "nk-059", name: "Only Cheese Pizza", price: 150 },
-        { id: "nk-060", name: "Only Paneer Cheese Pizza", price: 170 }
-      ]
-    },
-    {
-      category: "Panini",
-      items: [
-        { id: "nk-061", name: "Veg Cheese Panini", price: 150 },
-        { id: "nk-062", name: "Mexican Cheese Panini", price: 160 },
-        { id: "nk-063", name: "Corn Cheese Panini", price: 160 },
-        { id: "nk-064", name: "Paneer Tikka Panini", price: 180 },
-        { id: "nk-065", name: "Tandoori Paneer Panini", price: 180 },
-        { id: "nk-066", name: "Mushroom Panini", price: 180 },
-        { id: "nk-067", name: "Diwani Panini", price: 200 },
-        { id: "nk-068", name: "Smokey Charcoal Panini", price: 200 }
-      ]
-    },
-    {
-      category: "Add Ons",
-      items: [
-        { id: "nk-069", name: "Extra Cheese", price: 40 },
-        { id: "nk-070", name: "Extra Mayonnaise", price: 40 },
-        { id: "nk-071", name: "Extra Wafer", price: 40 },
-        { id: "nk-072", name: "Wafer with Cheese", price: 80 },
-        { id: "nk-073", name: "Melting Cheese", price: 80 }
-      ]
-    },
-    {
-      category: "Chaat",
-      items: [
-        { id: "nk-074", name: "Pani Puri", price: 45 },
-        { id: "nk-075", name: "Sev Puri", price: 60 },
-        { id: "nk-076", name: "Bhel Puri", price: 60 },
-        { id: "nk-077", name: "Kachori Sev Puri", price: 70 },
-        { id: "nk-078", name: "Kachori Bhel Puri", price: 70 },
-        { id: "nk-079", name: "Dry Bhel Puri", price: 60 },
-        { id: "nk-080", name: "Dahi Bhel Puri", price: 70 },
-        { id: "nk-081", name: "Cheese Sev Puri", price: 80 },
-        { id: "nk-082", name: "Cheese Bhel Puri", price: 80 },
-        { id: "nk-083", name: "Ragada Masala Puri", price: 60 },
-        { id: "nk-084", name: "Dahi Ragada Puri", price: 70 },
-        { id: "nk-085", name: "Dahi Batata Puri", price: 70 },
-        { id: "nk-086", name: "Ragada Pattice", price: 70 },
-        { id: "nk-087", name: "Dahi Papdi Chaat", price: 80 },
-        { id: "nk-088", name: "Sukha Masala Puri", price: 45 }
-      ]
-    },
-    {
-      category: "Garlic Bread",
-      items: [
-        { id: "nk-089", name: "Garlic Bread", price: 120 },
-        { id: "nk-090", name: "Cheese Garlic Bread", price: 140 },
-        { id: "nk-091", name: "Corn Cheese Garlic Bread", price: 150 },
-        { id: "nk-092", name: "Mushroom Cheese Garlic Bread", price: 160 },
-        { id: "nk-093", name: "Paneer Cheese Garlic Bread", price: 170 },
-        { id: "nk-094", name: "Pizza Style Garlic Bread", price: 170 }
-      ]
-    },
-    {
-      category: "Mocktail",
-      items: [
-        { id: "nk-095", name: "Mint Mojito", price: 110 },
-        { id: "nk-096", name: "Watermelon Mojito", price: 110 },
-        { id: "nk-097", name: "Blue Curacao", price: 110 },
-        { id: "nk-098", name: "Kala Khata", price: 110 },
-        { id: "nk-099", name: "Chilli Guava", price: 110 },
-        { id: "nk-100", name: "Masala Lemonade", price: 110 },
-        { id: "nk-101", name: "Iced Lemon Tea", price: 110 },
-        { id: "nk-102", name: "Peach Lemon Tea", price: 110 }
-      ]
-    },
-    {
-      category: "Juice",
-      items: [
-        { id: "nk-103", name: "Mosambi Juice", price: 110 },
-        { id: "nk-104", name: "Orange Juice", price: 110 },
-        { id: "nk-105", name: "Watermelon Juice", price: 110 },
-        { id: "nk-106", name: "Pineapple Juice", price: 110 },
-        { id: "nk-107", name: "Kiwi Juice", price: 170 },
-        { id: "nk-108", name: "Mango Juice", price: 170 },
-        { id: "nk-109", name: "Litchi Juice", price: 170 },
-        { id: "nk-110", name: "Kala Jamun Juice", price: 170 },
-        { id: "nk-111", name: "Strawberry Juice", price: 170 }
-      ]
-    },
-    {
-      category: "Milkshake",
-      items: [
-        { id: "nk-112", name: "Mango Milkshake", price: 180 },
-        { id: "nk-113", name: "Strawberry Milkshake", price: 180 },
-        { id: "nk-114", name: "Sitafal Milkshake", price: 180 },
-        { id: "nk-115", name: "Chikoo Milkshake", price: 150 },
-        { id: "nk-116", name: "Chikoo Chocolate Milkshake", price: 170 },
-        { id: "nk-117", name: "Rose Milkshake", price: 150 },
-        { id: "nk-118", name: "Cold Coffee", price: 150 },
-        { id: "nk-119", name: "Chocolate Milkshake", price: 150 },
-        { id: "nk-120", name: "Oreo Milkshake", price: 150 },
-        { id: "nk-121", name: "Coconut Milkshake", price: 170 }
-      ]
-    },
-    {
-      category: "Popping Bobas",
-      items: [
-        { id: "nk-122", name: "Blueberry Boba", price: 210 },
-        { id: "nk-123", name: "Chocolate Boba", price: 210 },
-        { id: "nk-124", name: "Litchi Boba", price: 210 },
-        { id: "nk-125", name: "Mango Boba", price: 210 },
-        { id: "nk-126", name: "Kiwi Boba", price: 210 },
-        { id: "nk-127", name: "Strawberry Boba", price: 210 },
-        { id: "nk-128", name: "Peach Boba", price: 210 },
-        { id: "nk-129", name: "Coffee Jelly Shake", price: 210 }
-      ]
-    },
-    {
-      category: "Falooda",
-      items: [
-        { id: "nk-130", name: "Rose Falooda", price: 190 },
-        { id: "nk-131", name: "Mango Falooda", price: 220 },
-        { id: "nk-132", name: "Strawberry Falooda", price: 220 }
-      ]
-    },
-    {
-      category: "Brownie",
-      items: [
-        { id: "nk-133", name: "Double Chocolate Brownie", price: 90 },
-        { id: "nk-134", name: "Nutty Walnut Brownie", price: 90 },
-        { id: "nk-135", name: "Molten Choco Lava Brownie", price: 90 }
-      ]
+    Ulwe: {
+      label: "Ulwe",
+      menuGroup: "ulwe",
+      pdfFile: "assets/menu-ulwe.pdf",
+      menuNote: "Ulwe Menu",
+      phone: "9702942672"
     }
-  ],
+  };
 
-  ulwe: [
-    {
-      category: "Sandwiches",
-      items: [
-        { id: "ul-001", name: "Veg Toast Sandwich", price: 80 },
-        { id: "ul-002", name: "Veg Sada Sandwich", price: 70 },
-        { id: "ul-003", name: "Masala Toast Sandwich", price: 90 },
-        { id: "ul-004", name: "Chocolate Toast Sandwich", price: 90 },
-        { id: "ul-005", name: "Diet Toast Sandwich", price: 80 },
-        { id: "ul-006", name: "Diet Paneer Toast Sandwich", price: 100 },
-        { id: "ul-007", name: "Mayonnaise Toast Sandwich", price: 100 },
-        { id: "ul-008", name: "Mayonnaise Cheese Toast Sandwich", price: 120 },
-        { id: "ul-009", name: "Masala Cheese Toast Sandwich", price: 120 },
-        { id: "ul-010", name: "Chilli Cheese Toast Sandwich", price: 120 },
-        { id: "ul-011", name: "Open Chilli Cheese Toast Sandwich", price: 120 },
-        { id: "ul-012", name: "Corn Toast Sandwich", price: 100 },
-        { id: "ul-013", name: "Corn Cheese Toast Sandwich", price: 125 },
-        { id: "ul-014", name: "Alu Butter Slice", price: 60 },
-        { id: "ul-015", name: "Butter Bread Slice", price: 50 },
-        { id: "ul-016", name: "Alu Chatni Toast Sandwich", price: 80 },
-        { id: "ul-017", name: "Alu Chatni Cheese Toast Sandwich", price: 100 },
-        { id: "ul-018", name: "Jam Butter Toast Sandwich", price: 70 },
-        { id: "ul-019", name: "Jam Cheese Toast Sandwich", price: 90 },
-        { id: "ul-020", name: "Only Cheese Butter Toast Sandwich", price: 100 },
-        { id: "ul-021", name: "Veg Sada Cheese Sandwich", price: 90 },
-        { id: "ul-022", name: "Veg Cheese Toast Sandwich", price: 100 }
-      ]
-    },
-    {
-      category: "Jumbo Grilled Sandwiches",
-      items: [
-        { id: "ul-023", name: "Veg Cheese Grilled Sandwich", price: 190 },
-        { id: "ul-024", name: "Veg Mayo Cheese Grilled Sandwich", price: 200 },
-        { id: "ul-025", name: "Chilli Cheese Grilled Sandwich", price: 200 },
-        { id: "ul-026", name: "Veg Masala Cheese Grilled Sandwich", price: 200 },
-        { id: "ul-027", name: "Mushroom Cheese Grilled Sandwich", price: 210 },
-        { id: "ul-028", name: "Corn Cheese Grilled Sandwich", price: 210 },
-        { id: "ul-029", name: "Veg Mayo Masala Cheese Grilled Sandwich", price: 220 },
-        { id: "ul-030", name: "Chilli Paneer Cheese Grilled Sandwich", price: 220 },
-        { id: "ul-031", name: "Diwani Cheese Grilled Sandwich", price: 250 },
-        { id: "ul-032", name: "Smokey Charcoal Cheese Grilled Sandwich", price: 250 },
-        { id: "ul-033", name: "Tandoori Paneer Cheese Grilled Sandwich", price: 230 },
-        { id: "ul-034", name: "Veg Grilled Sandwich (without Cheese)", price: 180 },
-        { id: "ul-035", name: "Diet Grilled Sandwich", price: 180 },
-        { id: "ul-036", name: "Diet Paneer Grilled Sandwich", price: 210 }
-      ]
-    },
-    {
-      category: "Mini Grilled Sandwiches",
-      items: [
-        { id: "ul-037", name: "Mini Veg Cheese Grilled Sandwich", price: 160 },
-        { id: "ul-038", name: "Mini Veg Mayo Cheese Grilled Sandwich", price: 170 },
-        { id: "ul-039", name: "Mini Chilli Cheese Grilled Sandwich", price: 170 },
-        { id: "ul-040", name: "Mini Veg Masala Cheese Grilled Sandwich", price: 160 },
-        { id: "ul-041", name: "Mini Mushroom Cheese Grilled Sandwich", price: 180 },
-        { id: "ul-042", name: "Mini Corn Cheese Grilled Sandwich", price: 180 },
-        { id: "ul-043", name: "Mini Veg Mayo Masala Cheese Grilled Sandwich", price: 190 },
-        { id: "ul-044", name: "Mini Chilli Paneer Cheese Grilled Sandwich", price: 180 },
-        { id: "ul-045", name: "Mini Diwani Cheese Grilled Sandwich", price: 220 },
-        { id: "ul-046", name: "Mini Smokey Charcoal Cheese Grilled Sandwich", price: 220 },
-        { id: "ul-047", name: "Mini Tandoori Paneer Cheese Grilled Sandwich", price: 200 },
-        { id: "ul-048", name: "Mini Veg Grilled Sandwich (without Cheese)", price: 150 },
-        { id: "ul-049", name: "Mini Diet Grilled Sandwich", price: 150 },
-        { id: "ul-050", name: "Mini Diet Paneer Grilled Sandwich", price: 180 }
-      ]
-    },
-    {
-      category: "Pizzas",
-      items: [
-        { id: "ul-051", name: "Veg Cheese Pizza", price: 180 },
-        { id: "ul-052", name: "Veg Paneer Cheese Pizza", price: 210 },
-        { id: "ul-053", name: "Mushroom Cheese Pizza", price: 210 },
-        { id: "ul-054", name: "Corn Cheese Pizza", price: 210 },
-        { id: "ul-055", name: "Mushroom Paneer Cheese Pizza", price: 230 },
-        { id: "ul-056", name: "Corn Paneer Cheese Pizza", price: 230 },
-        { id: "ul-057", name: "Mayonnaise Paneer Cheese Pizza", price: 230 },
-        { id: "ul-058", name: "Only Cheese Pizza", price: 170 },
-        { id: "ul-059", name: "Only Paneer Cheese Pizza", price: 190 }
-      ]
-    },
-    {
-      category: "Multigrain Panini",
-      items: [
-        { id: "ul-060", name: "Veg Cheese Panini", price: 170 },
-        { id: "ul-061", name: "Mexican Cheese Panini", price: 180 },
-        { id: "ul-062", name: "Corn Cheese Panini", price: 180 },
-        { id: "ul-063", name: "Paneer Tikka Panini", price: 200 },
-        { id: "ul-064", name: "Tandoori Paneer Panini", price: 200 },
-        { id: "ul-065", name: "Mushroom Panini", price: 200 },
-        { id: "ul-066", name: "Diwani Panini", price: 220 },
-        { id: "ul-067", name: "Smokey Charcoal Panini", price: 220 }
-      ]
-    },
-    {
-      category: "Chaat",
-      items: [
-        { id: "ul-068", name: "Pani Puri", price: 50 },
-        { id: "ul-069", name: "Sev Puri", price: 70 },
-        { id: "ul-070", name: "Bhel Puri", price: 70 },
-        { id: "ul-071", name: "Kachori Sev Puri", price: 80 },
-        { id: "ul-072", name: "Kachori Bhel Puri", price: 80 },
-        { id: "ul-073", name: "Dry Bhel Puri", price: 70 },
-        { id: "ul-074", name: "Dahi Bhel Puri", price: 80 },
-        { id: "ul-075", name: "Cheese Sev Puri", price: 100 },
-        { id: "ul-076", name: "Cheese Bhel Puri", price: 100 },
-        { id: "ul-077", name: "Ragada Masala Puri", price: 70 },
-        { id: "ul-078", name: "Dahi Ragada Puri", price: 80 },
-        { id: "ul-079", name: "Dahi Batata Puri", price: 80 },
-        { id: "ul-080", name: "Ragada Pattice", price: 80 },
-        { id: "ul-081", name: "Dahi Papdi Chaat", price: 90 },
-        { id: "ul-082", name: "Sukha Masala Puri", price: 60 }
-      ]
-    },
-    {
-      category: "Garlic Bread",
-      items: [
-        { id: "ul-083", name: "Garlic Bread", price: 140 },
-        { id: "ul-084", name: "Cheese Garlic Bread", price: 160 },
-        { id: "ul-085", name: "Corn Cheese Garlic Bread", price: 170 },
-        { id: "ul-086", name: "Mushroom Cheese Garlic Bread", price: 180 },
-        { id: "ul-087", name: "Paneer Cheese Garlic Bread", price: 190 },
-        { id: "ul-088", name: "Pizza Style Garlic Bread", price: 190 }
-      ]
-    },
-    {
-      category: "Fries",
-      items: [
-        { id: "ul-089", name: "Salted Fries", price: 150 },
-        { id: "ul-090", name: "Peri Peri Fries", price: 170 },
-        { id: "ul-091", name: "Chessy Fries", price: 250 },
-        { id: "ul-092", name: "Peri Peri Cheesey Fries", price: 200 },
-        { id: "ul-093", name: "Banana Fries (jain)", price: 200 }
-      ]
-    },
-    {
-      category: "Maggie",
-      items: [
-        { id: "ul-094", name: "Plain Maggi", price: 70 },
-        { id: "ul-095", name: "Masala Maggi", price: 80 },
-        { id: "ul-096", name: "Schewzan Maggi", price: 100 },
-        { id: "ul-097", name: "Peri Peri Cheese Maggi", price: 120 },
-        { id: "ul-098", name: "Cheese Masala Maggi", price: 120 }
-      ]
-    },
-    {
-      category: "Penne Pasta",
-      items: [
-        { id: "ul-099", name: "Aglio Olio Pasta", price: 190 },
-        { id: "ul-100", name: "Red Sauce Pasta", price: 200 },
-        { id: "ul-101", name: "White Sauce Pasta", price: 210 },
-        { id: "ul-102", name: "Pink Sauce Pasta", price: 230 },
-        { id: "ul-103", name: "Peri Peri Fries Pasta", price: 250 }
-      ]
-    },
-    {
-      category: "Nachos",
-      items: [
-        { id: "ul-104", name: "Jalapeno Nachos", price: 180 },
-        { id: "ul-105", name: "Peri Peri Nachos", price: 180 },
-        { id: "ul-106", name: "Cheese & Herbs Nachos", price: 200 }
-      ]
-    },
-    {
-      category: "Brownie",
-      items: [
-        { id: "ul-107", name: "Nutty Walnut Brownie", price: 120 },
-        { id: "ul-108", name: "Brownie With Ice Cream", price: 150 },
-        { id: "ul-109", name: "Molten Choco Lava Brownie", price: 120 }
-      ]
-    },
-    {
-      category: "Buns",
-      items: [
-        { id: "ul-110", name: "Bun Maska", price: 50 },
-        { id: "ul-111", name: "Bun Maska Jam", price: 70 },
-        { id: "ul-112", name: "Nutella Bun", price: 80 }
-      ]
-    },
-    {
-      category: "Mocktails",
-      items: [
-        { id: "ul-113", name: "Mint Mojito", price: 130 },
-        { id: "ul-114", name: "Watermelon Mojito", price: 130 },
-        { id: "ul-115", name: "Blue Curacao", price: 130 },
-        { id: "ul-116", name: "Kala Khata", price: 130 },
-        { id: "ul-117", name: "Chilli Guava", price: 130 },
-        { id: "ul-118", name: "Masala Lemonade", price: 130 },
-        { id: "ul-119", name: "Iced Lemon Tea", price: 130 },
-        { id: "ul-120", name: "Peach Lemon Tea", price: 130 }
-      ]
-    },
-    {
-      category: "Hot Beverages",
-      items: [
-        { id: "ul-121", name: "Adrak Tea", price: 60 },
-        { id: "ul-122", name: "Elaichi Tea", price: 70 },
-        { id: "ul-123", name: "Black Tea", price: 50 },
-        { id: "ul-124", name: "Lemon Black Tea", price: 70 },
-        { id: "ul-125", name: "Lemon Black Tea (with Honey Extra)", price: 10 },
-        { id: "ul-126", name: "Blue Tea", price: 70 },
-        { id: "ul-127", name: "Rose Tea", price: 70 },
-        { id: "ul-128", name: "Ukala", price: 70 },
-        { id: "ul-129", name: "Black Coffee", price: 60 },
-        { id: "ul-130", name: "Hot Coffee", price: 70 },
-        { id: "ul-131", name: "Hot Chocolate", price: 90 }
-      ]
-    },
-    {
-      category: "Juice and Shakes",
-      items: [
-        { id: "ul-132", name: "Mango Juice", price: 180 },
-        { id: "ul-133", name: "Kala Jamun Juice", price: 180 },
-        { id: "ul-134", name: "Mango Milkshake", price: 200 },
-        { id: "ul-135", name: "Strawberry Milkshake", price: 200 },
-        { id: "ul-136", name: "Sitafal Milkshake", price: 200 },
-        { id: "ul-137", name: "Chikoo Milkshake", price: 170 },
-        { id: "ul-138", name: "Chikoo Chocolate Milkshake", price: 190 },
-        { id: "ul-139", name: "Rose Milkshake", price: 170 },
-        { id: "ul-140", name: "Cold Coffee", price: 170 },
-        { id: "ul-141", name: "Chocolate Milkshake", price: 170 },
-        { id: "ul-142", name: "Oreo Milkshake", price: 170 }
-      ]
-    },
-    {
-      category: "Popping Bobas",
-      items: [
-        { id: "ul-143", name: "Blueberry Boba", price: 230 },
-        { id: "ul-144", name: "Chocolate Boba", price: 230 },
-        { id: "ul-145", name: "Strawberry Boba", price: 230 }
-      ]
-    }
-  ]
-};
+  const MENUS_BY_GROUP = {
+    kharghar: [
+      {
+        category: "Sandwiches",
+        items: [
+          ["nk-001", "Veg Toast Sandwich", 65],
+          ["nk-002", "Veg Sada Sandwich", 60],
+          ["nk-003", "Masala Toast Sandwich", 80],
+          ["nk-004", "Chocolate Toast Sandwich", 80],
+          ["nk-005", "Diet Toast Sandwich", 70],
+          ["nk-006", "Diet Paneer Toast Sandwich", 90],
+          ["nk-007", "Mayonnaise Toast Sandwich", 90],
+          ["nk-008", "Mayonnaise Cheese Toast Sandwich", 110],
+          ["nk-009", "Masala Cheese Toast Sandwich", 110],
+          ["nk-010", "Chilli Cheese Toast Sandwich", 110],
+          ["nk-011", "Open Chilli Cheese Toast Sandwich", 110],
+          ["nk-012", "Corn Toast Sandwich", 90],
+          ["nk-013", "Corn Cheese Toast Sandwich", 110],
+          ["nk-014", "Alu Butter Slice", 50],
+          ["nk-015", "Butter Bread Slice", 40],
+          ["nk-016", "Alu Chatni Toast Sandwich", 65],
+          ["nk-017", "Alu Chatni Cheese Toast Sandwich", 95],
+          ["nk-018", "Jam Butter Toast Sandwich", 60],
+          ["nk-019", "Jam Cheese Toast Sandwich", 80],
+          ["nk-020", "Only Cheese Butter Toast Sandwich", 90],
+          ["nk-021", "Veg Sada Cheese Sandwich", 80],
+          ["nk-022", "Veg Cheese Toast Sandwich", 85]
+        ]
+      },
+      {
+        category: "Jumbo Grilled Sandwiches",
+        items: [
+          ["nk-023", "Veg Cheese Grilled Sandwich", 170],
+          ["nk-024", "Veg Mayo Cheese Grilled Sandwich", 180],
+          ["nk-025", "Chilli Cheese Grill Sandwich", 180],
+          ["nk-026", "Veg Masala Cheese Grilled Sandwich", 180],
+          ["nk-027", "Mushroom Cheese Grill Sandwich", 190],
+          ["nk-028", "Corn Cheese Grill Sandwich", 190],
+          ["nk-029", "Veg Mayo Masala Cheese Grill", 200],
+          ["nk-030", "Chilli Paneer Cheese Grill Sandwich", 200],
+          ["nk-031", "Diwani Cheese Grill Sandwich", 230],
+          ["nk-032", "Smokey Charcoal Cheese Grill", 230],
+          ["nk-033", "Tandoori Paneer Cheese Grill", 210],
+          ["nk-034", "Veg Grill (without Cheese)", 160],
+          ["nk-035", "Diet Grill Sandwich", 160],
+          ["nk-036", "Diet Paneer Grill Sandwich", 190]
+        ]
+      },
+      {
+        category: "Mini Grilled Sandwiches",
+        items: [
+          ["nk-037", "Mini Veg Cheese Grilled Sandwich", 140],
+          ["nk-038", "Mini Veg Mayo Cheese Grilled Sand.", 150],
+          ["nk-039", "Mini Chilli Cheese Grill Sandwich", 150],
+          ["nk-040", "Mini Veg Masala Cheese Grilled Sand.", 150],
+          ["nk-041", "Mini Mushroom Cheese Grill Sand.", 160],
+          ["nk-042", "Mini Corn Cheese Grill Sandwich", 160],
+          ["nk-043", "Mini Veg Mayo Masala Cheese Grill", 170],
+          ["nk-044", "Mini Chilli Paneer Cheese Grill Sand.", 170],
+          ["nk-045", "Mini Diwani Cheese Grill Sandwich", 200],
+          ["nk-046", "Mini Smokey Charcoal Cheese Grill", 200],
+          ["nk-047", "Mini Tandoori Paneer Cheese Grill", 180],
+          ["nk-048", "Mini Veg Grill (without Cheese)", 130],
+          ["nk-049", "Mini Diet Grill Sandwich", 130],
+          ["nk-050", "Mini Diet Paneer Grill Sandwich", 160]
+        ]
+      },
+      {
+        category: "Special Pizza",
+        items: [
+          ["nk-051", "Veg Cheese Pizza", 160],
+          ["nk-052", "Mediterranean Cheese Pizza", 190],
+          ["nk-053", "Veg Paneer Cheese Pizza", 190],
+          ["nk-054", "Mushroom Cheese Pizza", 190],
+          ["nk-055", "Corn Cheese Pizza", 190],
+          ["nk-056", "Mushroom Paneer Cheese Pizza", 210],
+          ["nk-057", "Corn Paneer Cheese Pizza", 210],
+          ["nk-058", "Mayonnaise Paneer Cheese Pizza", 210],
+          ["nk-059", "Only Cheese Pizza", 150],
+          ["nk-060", "Only Paneer Cheese Pizza", 170]
+        ]
+      },
+      {
+        category: "Panini",
+        items: [
+          ["nk-061", "Veg Cheese Panini", 150],
+          ["nk-062", "Mexican Cheese Panini", 160],
+          ["nk-063", "Corn Cheese Panini", 160],
+          ["nk-064", "Paneer Tikka Panini", 180],
+          ["nk-065", "Tandoori Paneer Panini", 180],
+          ["nk-066", "Mushroom Panini", 180],
+          ["nk-067", "Diwani Panini", 200],
+          ["nk-068", "Smokey Charcoal Panini", 200]
+        ]
+      },
+      {
+        category: "Add Ons",
+        items: [
+          ["nk-069", "Extra Cheese", 40],
+          ["nk-070", "Extra Mayonnaise", 40],
+          ["nk-071", "Extra Wafer", 40],
+          ["nk-072", "Wafer with Cheese", 80],
+          ["nk-073", "Melting Cheese", 80]
+        ]
+      },
+      {
+        category: "Chaat",
+        items: [
+          ["nk-074", "Pani Puri", 45],
+          ["nk-075", "Sev Puri", 60],
+          ["nk-076", "Bhel Puri", 60],
+          ["nk-077", "Kachori Sev Puri", 70],
+          ["nk-078", "Kachori Bhel Puri", 70],
+          ["nk-079", "Dry Bhel Puri", 60],
+          ["nk-080", "Dahi Bhel Puri", 70],
+          ["nk-081", "Cheese Sev Puri", 80],
+          ["nk-082", "Cheese Bhel Puri", 80],
+          ["nk-083", "Ragada Masala Puri", 60],
+          ["nk-084", "Dahi Ragada Puri", 70],
+          ["nk-085", "Dahi Batata Puri", 70],
+          ["nk-086", "Ragada Pattice", 70],
+          ["nk-087", "Dahi Papdi Chaat", 80],
+          ["nk-088", "Sukha Masala Puri", 45]
+        ]
+      },
+      {
+        category: "Garlic Bread",
+        items: [
+          ["nk-089", "Garlic Bread", 120],
+          ["nk-090", "Cheese Garlic Bread", 140],
+          ["nk-091", "Corn Cheese Garlic Bread", 150],
+          ["nk-092", "Mushroom Cheese Garlic Bread", 160],
+          ["nk-093", "Paneer Cheese Garlic Bread", 170],
+          ["nk-094", "Pizza Style Garlic Bread", 170]
+        ]
+      },
+      {
+        category: "Mocktail",
+        items: [
+          ["nk-095", "Mint Mojito", 110],
+          ["nk-096", "Watermelon Mojito", 110],
+          ["nk-097", "Blue Curacao", 110],
+          ["nk-098", "Kala Khata", 110],
+          ["nk-099", "Chilli Guava", 110],
+          ["nk-100", "Masala Lemonade", 110],
+          ["nk-101", "Iced Lemon Tea", 110],
+          ["nk-102", "Peach Lemon Tea", 110]
+        ]
+      },
+      {
+        category: "Juice",
+        items: [
+          ["nk-103", "Mosambi Juice", 110],
+          ["nk-104", "Orange Juice", 110],
+          ["nk-105", "Watermelon Juice", 110],
+          ["nk-106", "Pineapple Juice", 110],
+          ["nk-107", "Kiwi Juice", 170],
+          ["nk-108", "Mango Juice", 170],
+          ["nk-109", "Litchi Juice", 170],
+          ["nk-110", "Kala Jamun Juice", 170],
+          ["nk-111", "Strawberry Juice", 170]
+        ]
+      },
+      {
+        category: "Milkshake",
+        items: [
+          ["nk-112", "Mango Milkshake", 180],
+          ["nk-113", "Strawberry Milkshake", 180],
+          ["nk-114", "Sitafal Milkshake", 180],
+          ["nk-115", "Chikoo Milkshake", 150],
+          ["nk-116", "Chikoo Chocolate Milkshake", 170],
+          ["nk-117", "Rose Milkshake", 150],
+          ["nk-118", "Cold Coffee", 150],
+          ["nk-119", "Chocolate Milkshake", 150],
+          ["nk-120", "Oreo Milkshake", 150],
+          ["nk-121", "Coconut Milkshake", 170]
+        ]
+      },
+      {
+        category: "Popping Bobas",
+        items: [
+          ["nk-122", "Blueberry Boba", 210],
+          ["nk-123", "Chocolate Boba", 210],
+          ["nk-124", "Litchi Boba", 210],
+          ["nk-125", "Mango Boba", 210],
+          ["nk-126", "Kiwi Boba", 210],
+          ["nk-127", "Strawberry Boba", 210],
+          ["nk-128", "Peach Boba", 210],
+          ["nk-129", "Coffee Jelly Shake", 210]
+        ]
+      },
+      {
+        category: "Falooda",
+        items: [
+          ["nk-130", "Rose Falooda", 190],
+          ["nk-131", "Mango Falooda", 220],
+          ["nk-132", "Strawberry Falooda", 220]
+        ]
+      },
+      {
+        category: "Brownie",
+        items: [
+          ["nk-133", "Double Chocolate Brownie", 90],
+          ["nk-134", "Nutty Walnut Brownie", 90],
+          ["nk-135", "Molten Choco Lava Brownie", 90]
+        ]
+      }
+    ],
+    ulwe: [
+      {
+        category: "Sandwiches",
+        items: [
+          ["ul-001", "Veg Toast Sandwich", 80],
+          ["ul-002", "Veg Sada Sandwich", 70],
+          ["ul-003", "Masala Toast Sandwich", 90],
+          ["ul-004", "Chocolate Toast Sandwich", 90],
+          ["ul-005", "Diet Toast Sandwich", 80],
+          ["ul-006", "Diet Paneer Toast Sandwich", 100],
+          ["ul-007", "Mayonnaise Toast Sandwich", 100],
+          ["ul-008", "Mayonnaise Cheese Toast Sandwich", 120],
+          ["ul-009", "Masala Cheese Toast Sandwich", 120],
+          ["ul-010", "Chilli Cheese Toast Sandwich", 120],
+          ["ul-011", "Open Chilli Cheese Toast Sandwich", 120],
+          ["ul-012", "Corn Toast Sandwich", 100],
+          ["ul-013", "Corn Cheese Toast Sandwich", 125],
+          ["ul-014", "Alu Butter Slice", 60],
+          ["ul-015", "Butter Bread Slice", 50],
+          ["ul-016", "Alu Chatni Toast Sandwich", 80],
+          ["ul-017", "Alu Chatni Cheese Toast Sandwich", 100],
+          ["ul-018", "Jam Butter Toast Sandwich", 70],
+          ["ul-019", "Jam Cheese Toast Sandwich", 90],
+          ["ul-020", "Only Cheese Butter Toast Sandwich", 100],
+          ["ul-021", "Veg Sada Cheese Sandwich", 90],
+          ["ul-022", "Veg Cheese Toast Sandwich", 100]
+        ]
+      },
+      {
+        category: "Jumbo Grilled Sandwiches",
+        items: [
+          ["ul-023", "Veg Cheese Grilled Sandwich", 190],
+          ["ul-024", "Veg Mayo Cheese Grilled Sandwich", 200],
+          ["ul-025", "Chilli Cheese Grilled Sandwich", 200],
+          ["ul-026", "Veg Masala Cheese Grilled Sandwich", 200],
+          ["ul-027", "Mushroom Cheese Grilled Sandwich", 210],
+          ["ul-028", "Corn Cheese Grilled Sandwich", 210],
+          ["ul-029", "Veg Mayo Masala Cheese Grilled Sandwich", 220],
+          ["ul-030", "Chilli Paneer Cheese Grilled Sandwich", 220],
+          ["ul-031", "Diwani Cheese Grilled Sandwich", 250],
+          ["ul-032", "Smokey Charcoal Cheese Grilled Sandwich", 250],
+          ["ul-033", "Tandoori Paneer Cheese Grilled Sandwich", 230],
+          ["ul-034", "Veg Grilled Sandwich (without Cheese)", 180],
+          ["ul-035", "Diet Grilled Sandwich", 180],
+          ["ul-036", "Diet Paneer Grilled Sandwich", 210]
+        ]
+      },
+      {
+        category: "Mini Grilled Sandwiches",
+        items: [
+          ["ul-037", "Mini Veg Cheese Grilled Sandwich", 160],
+          ["ul-038", "Mini Veg Mayo Cheese Grilled Sandwich", 170],
+          ["ul-039", "Mini Chilli Cheese Grilled Sandwich", 170],
+          ["ul-040", "Mini Veg Masala Cheese Grilled Sandwich", 160],
+          ["ul-041", "Mini Mushroom Cheese Grilled Sandwich", 180],
+          ["ul-042", "Mini Corn Cheese Grilled Sandwich", 180],
+          ["ul-043", "Mini Veg Mayo Masala Cheese Grilled Sandwich", 190],
+          ["ul-044", "Mini Chilli Paneer Cheese Grilled Sandwich", 180],
+          ["ul-045", "Mini Diwani Cheese Grilled Sandwich", 220],
+          ["ul-046", "Mini Smokey Charcoal Cheese Grilled Sandwich", 220],
+          ["ul-047", "Mini Tandoori Paneer Cheese Grilled Sandwich", 200],
+          ["ul-048", "Mini Veg Grilled Sandwich (without Cheese)", 150],
+          ["ul-049", "Mini Diet Grilled Sandwich", 150],
+          ["ul-050", "Mini Diet Paneer Grilled Sandwich", 180]
+        ]
+      },
+      {
+        category: "Pizzas",
+        items: [
+          ["ul-051", "Veg Cheese Pizza", 180],
+          ["ul-052", "Veg Paneer Cheese Pizza", 210],
+          ["ul-053", "Mushroom Cheese Pizza", 210],
+          ["ul-054", "Corn Cheese Pizza", 210],
+          ["ul-055", "Mushroom Paneer Cheese Pizza", 230],
+          ["ul-056", "Corn Paneer Cheese Pizza", 230],
+          ["ul-057", "Mayonnaise Paneer Cheese Pizza", 230],
+          ["ul-058", "Only Cheese Pizza", 170],
+          ["ul-059", "Only Paneer Cheese Pizza", 190]
+        ]
+      },
+      {
+        category: "Multigrain Panini",
+        items: [
+          ["ul-060", "Veg Cheese Panini", 170],
+          ["ul-061", "Mexican Cheese Panini", 180],
+          ["ul-062", "Corn Cheese Panini", 180],
+          ["ul-063", "Paneer Tikka Panini", 200],
+          ["ul-064", "Tandoori Paneer Panini", 200],
+          ["ul-065", "Mushroom Panini", 200],
+          ["ul-066", "Diwani Panini", 220],
+          ["ul-067", "Smokey Charcoal Panini", 220]
+        ]
+      },
+      {
+        category: "Chaat",
+        items: [
+          ["ul-068", "Pani Puri", 50],
+          ["ul-069", "Sev Puri", 70],
+          ["ul-070", "Bhel Puri", 70],
+          ["ul-071", "Kachori Sev Puri", 80],
+          ["ul-072", "Kachori Bhel Puri", 80],
+          ["ul-073", "Dry Bhel Puri", 70],
+          ["ul-074", "Dahi Bhel Puri", 80],
+          ["ul-075", "Cheese Sev Puri", 100],
+          ["ul-076", "Cheese Bhel Puri", 100],
+          ["ul-077", "Ragada Masala Puri", 70],
+          ["ul-078", "Dahi Ragada Puri", 80],
+          ["ul-079", "Dahi Batata Puri", 80],
+          ["ul-080", "Ragada Pattice", 80],
+          ["ul-081", "Dahi Papdi Chaat", 90],
+          ["ul-082", "Sukha Masala Puri", 60]
+        ]
+      },
+      {
+        category: "Garlic Bread",
+        items: [
+          ["ul-083", "Garlic Bread", 140],
+          ["ul-084", "Cheese Garlic Bread", 160],
+          ["ul-085", "Corn Cheese Garlic Bread", 170],
+          ["ul-086", "Mushroom Cheese Garlic Bread", 180],
+          ["ul-087", "Paneer Cheese Garlic Bread", 190],
+          ["ul-088", "Pizza Style Garlic Bread", 190]
+        ]
+      },
+      {
+        category: "Fries",
+        items: [
+          ["ul-089", "Salted Fries", 150],
+          ["ul-090", "Peri Peri Fries", 170],
+          ["ul-091", "Chessy Fries", 250],
+          ["ul-092", "Peri Peri Cheesey Fries", 200],
+          ["ul-093", "Banana Fries (jain)", 200]
+        ]
+      },
+      {
+        category: "Maggie",
+        items: [
+          ["ul-094", "Plain Maggi", 70],
+          ["ul-095", "Masala Maggi", 80],
+          ["ul-096", "Schewzan Maggi", 100],
+          ["ul-097", "Peri Peri Cheese Maggi", 120],
+          ["ul-098", "Cheese Masala Maggi", 120]
+        ]
+      },
+      {
+        category: "Penne Pasta",
+        items: [
+          ["ul-099", "Aglio Olio Pasta", 190],
+          ["ul-100", "Red Sauce Pasta", 200],
+          ["ul-101", "White Sauce Pasta", 210],
+          ["ul-102", "Pink Sauce Pasta", 230],
+          ["ul-103", "Peri Peri Fries Pasta", 250]
+        ]
+      },
+      {
+        category: "Nachos",
+        items: [
+          ["ul-104", "Jalapeno Nachos", 180],
+          ["ul-105", "Peri Peri Nachos", 180],
+          ["ul-106", "Cheese & Herbs Nachos", 200]
+        ]
+      },
+      {
+        category: "Brownie",
+        items: [
+          ["ul-107", "Nutty Walnut Brownie", 120],
+          ["ul-108", "Brownie With Ice Cream", 150],
+          ["ul-109", "Molten Choco Lava Brownie", 120]
+        ]
+      },
+      {
+        category: "Buns",
+        items: [
+          ["ul-110", "Bun Maska", 50],
+          ["ul-111", "Bun Maska Jam", 70],
+          ["ul-112", "Nutella Bun", 80]
+        ]
+      },
+      {
+        category: "Mocktails",
+        items: [
+          ["ul-113", "Mint Mojito", 130],
+          ["ul-114", "Watermelon Mojito", 130],
+          ["ul-115", "Blue Curacao", 130],
+          ["ul-116", "Kala Khata", 130],
+          ["ul-117", "Chilli Guava", 130],
+          ["ul-118", "Masala Lemonade", 130],
+          ["ul-119", "Iced Lemon Tea", 130],
+          ["ul-120", "Peach Lemon Tea", 130]
+        ]
+      },
+      {
+        category: "Hot Beverages",
+        items: [
+          ["ul-121", "Adrak Tea", 60],
+          ["ul-122", "Elaichi Tea", 70],
+          ["ul-123", "Black Tea", 50],
+          ["ul-124", "Lemon Black Tea", 70],
+          ["ul-125", "Lemon Black Tea (with Honey Extra)", 10],
+          ["ul-126", "Blue Tea", 70],
+          ["ul-127", "Rose Tea", 70],
+          ["ul-128", "Ukala", 70],
+          ["ul-129", "Black Coffee", 60],
+          ["ul-130", "Hot Coffee", 70],
+          ["ul-131", "Hot Chocolate", 90]
+        ]
+      },
+      {
+        category: "Juice and Shakes",
+        items: [
+          ["ul-132", "Mango Juice", 180],
+          ["ul-133", "Kala Jamun Juice", 180],
+          ["ul-134", "Mango Milkshake", 200],
+          ["ul-135", "Strawberry Milkshake", 200],
+          ["ul-136", "Sitafal Milkshake", 200],
+          ["ul-137", "Chikoo Milkshake", 170],
+          ["ul-138", "Chikoo Chocolate Milkshake", 190],
+          ["ul-139", "Rose Milkshake", 170],
+          ["ul-140", "Cold Coffee", 170],
+          ["ul-141", "Chocolate Milkshake", 170],
+          ["ul-142", "Oreo Milkshake", 170]
+        ]
+      },
+      {
+        category: "Popping Bobas",
+        items: [
+          ["ul-143", "Blueberry Boba", 230],
+          ["ul-144", "Chocolate Boba", 230],
+          ["ul-145", "Strawberry Boba", 230]
+        ]
+      }
+    ]
+  };
 
-const STORAGE_LOCATION_KEY = "gupta_selected_location";
-const STORAGE_CART_KEY = "gupta_cart_by_location";
+  const LOC_KEY = "gupta_selected_location";
+  const CART_KEY = "gupta_cart_by_location";
 
-function getSelectedLocation() {
-  const saved = localStorage.getItem(STORAGE_LOCATION_KEY);
-  return OUTLET_META[saved] ? saved : "Nerul";
-}
-
-function setSelectedLocation(loc) {
-  if (!OUTLET_META[loc]) return;
-  localStorage.setItem(STORAGE_LOCATION_KEY, loc);
-  syncLocationUI();
-}
-
-function getAllCarts() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || "{}");
-  } catch {
-    return {};
+  function getLoc() {
+    const saved = localStorage.getItem(LOC_KEY);
+    return OUTLET_META[saved] ? saved : "Nerul";
   }
-}
 
-function getLocationCart(loc = getSelectedLocation()) {
-  const all = getAllCarts();
-  return all[loc] || {};
-}
+  function setLoc(loc) {
+    if (!OUTLET_META[loc]) return;
+    localStorage.setItem(LOC_KEY, loc);
+    refreshAll();
+  }
 
-function updateItemQty(itemId, delta, loc = getSelectedLocation()) {
-  const all = getAllCarts();
-  if (!all[loc]) all[loc] = {};
-  const nextQty = (all[loc][itemId] || 0) + delta;
-  if (nextQty <= 0) {
-    delete all[loc][itemId];
+  function readCarts() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function getCartForLoc(loc) {
+    const carts = readCarts();
+    return carts[loc] || {};
+  }
+
+  function changeQty(itemId, delta) {
+    const loc = getLoc();
+    const carts = readCarts();
+    if (!carts[loc]) carts[loc] = {};
+    const next = (carts[loc][itemId] || 0) + delta;
+    if (next <= 0) {
+      delete carts[loc][itemId];
+    } else {
+      carts[loc][itemId] = next;
+    }
+    localStorage.setItem(CART_KEY, JSON.stringify(carts));
+    renderDishes();
+    renderSummary();
+  }
+
+  function findDish(groupKey, itemId) {
+    const cats = MENUS_BY_GROUP[groupKey] || [];
+    for (let c = 0; c < cats.length; c++) {
+      const list = cats[c].items;
+      for (let i = 0; i < list.length; i++) {
+        if (list[i][0] === itemId) {
+          return { id: list[i][0], name: list[i][1], price: list[i][2] };
+        }
+      }
+    }
+    return null;
+  }
+
+  function getBreakdown(loc) {
+    const meta = OUTLET_META[loc];
+    const cart = getCartForLoc(loc);
+    const items = [];
+    let count = 0;
+    let total = 0;
+
+    Object.keys(cart).forEach((id) => {
+      const qty = Number(cart[id]) || 0;
+      const dish = findDish(meta.menuGroup, id);
+      if (dish && qty > 0) {
+        const sub = dish.price * qty;
+        items.push({ id: dish.id, name: dish.name, price: dish.price, qty: qty, subtotal: sub });
+        count += qty;
+        total += sub;
+      }
+    });
+
+    return { loc, meta, items, count, total };
+  }
+
+  function renderDishes() {
+    const container = document.getElementById("menu-items-container");
+    if (!container) return;
+
+    const loc = getLoc();
+    const meta = OUTLET_META[loc];
+    const cart = getCartForLoc(loc);
+    const cats = MENUS_BY_GROUP[meta.menuGroup] || [];
+
+    container.innerHTML = "";
+
+    cats.forEach((cat) => {
+      const block = document.createElement("div");
+      block.className = "menu-section-block";
+
+      const h3 = document.createElement("h3");
+      h3.className = "menu-category-heading";
+      h3.textContent = cat.category;
+      block.appendChild(h3);
+
+      const grid = document.createElement("div");
+      grid.className = "dish-price-grid";
+
+      cat.items.forEach(([id, name, price]) => {
+        const qty = cart[id] || 0;
+        const card = document.createElement("div");
+        card.className = "dish-price-card";
+
+        const info = document.createElement("div");
+        info.className = "dish-info";
+
+        const nameRow = document.createElement("div");
+        nameRow.className = "veg-dish-name";
+        nameRow.innerHTML = `<span class="veg-dot" aria-hidden="true"></span><span>${name}</span>`;
+
+        const priceEl = document.createElement("div");
+        priceEl.className = "dish-price-tag";
+        priceEl.textContent = `₹${price}`;
+
+        info.appendChild(nameRow);
+        info.appendChild(priceEl);
+
+        const stepper = document.createElement("div");
+        stepper.className = "qty-stepper";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "qty-btn";
+        minusBtn.textContent = "−";
+        minusBtn.setAttribute("aria-label", `Decrease ${name}`);
+        minusBtn.addEventListener("click", () => changeQty(id, -1));
+
+        const countSpan = document.createElement("span");
+        countSpan.className = "qty-count";
+        countSpan.textContent = String(qty);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "qty-btn plus";
+        plusBtn.textContent = "+";
+        plusBtn.setAttribute("aria-label", `Increase ${name}`);
+        plusBtn.addEventListener("click", () => changeQty(id, 1));
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(countSpan);
+        stepper.appendChild(plusBtn);
+
+        card.appendChild(info);
+        card.appendChild(stepper);
+        grid.appendChild(card);
+      });
+
+      block.appendChild(grid);
+      container.appendChild(block);
+    });
+  }
+
+  function renderPdf() {
+    const loc = getLoc();
+    const meta = OUTLET_META[loc];
+    const iframe = document.getElementById("menu-pdf-frame");
+    const link = document.getElementById("open-pdf-direct");
+    const label = document.getElementById("active-pdf-outlet");
+
+    if (iframe) iframe.src = meta.pdfFile;
+    if (link) link.href = meta.pdfFile;
+    if (label) label.textContent = `${meta.label} (${meta.menuNote})`;
+  }
+
+  function renderSummary() {
+    const loc = getLoc();
+    const { items, count, total } = getBreakdown(loc);
+    const barEl = document.getElementById("bar-order-summary");
+    if (barEl) {
+      barEl.innerHTML = `<strong>${loc}</strong> • ${count} item${count === 1 ? "" : "s"} • <strong>₹${total}</strong>`;
+    }
+
+    const detailEl = document.getElementById("selected-items-preview");
+    if (detailEl) {
+      if (!items.length) {
+        detailEl.innerHTML = `<p style="opacity:0.75;">No items added yet for <strong>${loc}</strong>. You can still send on WhatsApp or go back to add items.</p>`;
+      } else {
+        detailEl.innerHTML = items
+          .map((it) => `<div style="padding:4px 0; border-bottom:1px solid #e6d8c5;">${it.qty}x <strong>${it.name}</strong> — ₹${it.subtotal}</div>`)
+          .join("");
+      }
+    }
+  }
+
+  function buildMessage(opts) {
+    const loc = opts && opts.loc ? opts.loc : getLoc();
+    const { items, total } = getBreakdown(loc);
+    const customerName = (opts && opts.customerName) || "";
+    const customerAddress = (opts && opts.customerAddress) || "";
+    const paymentNote = (opts && opts.paymentNote) || "";
+
+    const lines = [`*New Order — Gupta Sandwich (${loc} Outlet)*`, ""];
+    if (items.length > 0) {
+      items.forEach((it) => lines.push(`• ${it.qty}x ${it.name} — ₹${it.subtotal}`));
+      lines.push("", `*Total Bill: ₹${total}*`);
+    } else {
+      lines.push("• (No items selected yet)");
+    }
+    if (paymentNote) lines.push(`Payment Mode: ${paymentNote}`);
+    lines.push(`Customer Name: ${customerName}`);
+    lines.push(`Delivery Address / Pickup: ${customerAddress}`);
+    return lines.join("\n");
+  }
+
+  function sendWhatsApp(opts) {
+    const loc = opts && opts.loc ? opts.loc : getLoc();
+    const phone = OUTLET_META[loc].phone;
+    const text = encodeURIComponent(buildMessage(opts));
+    window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
+  }
+
+  function refreshAll() {
+    const loc = getLoc();
+    document.querySelectorAll("[data-select-location]").forEach((btn) => {
+      const match = btn.getAttribute("data-select-location") === loc;
+      btn.classList.toggle("active", match);
+      btn.setAttribute("aria-pressed", String(match));
+    });
+
+    const locLabel = document.getElementById("current-location-label");
+    if (locLabel) locLabel.textContent = loc;
+
+    renderDishes();
+    renderPdf();
+    renderSummary();
+  }
+
+  function bindLocationButtons() {
+    document.querySelectorAll("[data-select-location]").forEach((btn) => {
+      if (btn.dataset.boundLoc === "1") return;
+      btn.dataset.boundLoc = "1";
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetLoc = btn.getAttribute("data-select-location");
+        setLoc(targetLoc);
+      });
+    });
+  }
+
+  function init() {
+    bindLocationButtons();
+    refreshAll();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
   } else {
-    all[loc][itemId] = nextQty;
-  }
-  localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(all));
-  renderMenuItems();
-  updateOrderSummaryBar();
-}
-
-function findItemById(groupKey, itemId) {
-  const cats = MENUS_BY_GROUP[groupKey] || [];
-  for (const cat of cats) {
-    const found = cat.items.find((it) => it.id === itemId);
-    if (found) return found;
-  }
-  return null;
-}
-
-function getCartBreakdown(loc = getSelectedLocation()) {
-  const meta = OUTLET_META[loc];
-  const cart = getLocationCart(loc);
-  const items = [];
-  let totalCount = 0;
-  let totalAmount = 0;
-
-  Object.entries(cart).forEach(([id, qty]) => {
-    const dish = findItemById(meta.menuGroup, id);
-    if (dish && qty > 0) {
-      const subtotal = dish.price * qty;
-      items.push({ id: dish.id, name: dish.name, price: dish.price, qty, subtotal });
-      totalCount += qty;
-      totalAmount += subtotal;
-    }
-  });
-
-  return { location: loc, meta, items, totalCount, totalAmount };
-}
-
-function renderMenuItems() {
-  const container = document.getElementById("menu-items-container");
-  if (!container) return;
-
-  const loc = getSelectedLocation();
-  const meta = OUTLET_META[loc];
-  const cart = getLocationCart(loc);
-  const categories = MENUS_BY_GROUP[meta.menuGroup] || [];
-
-  container.innerHTML = "";
-
-  categories.forEach((cat) => {
-    const block = document.createElement("div");
-    block.className = "menu-section-block";
-
-    const heading = document.createElement("h3");
-    heading.className = "menu-category-heading";
-    heading.textContent = cat.category;
-    block.appendChild(heading);
-
-    const grid = document.createElement("div");
-    grid.className = "dish-price-grid";
-
-    cat.items.forEach((dish) => {
-      const qty = cart[dish.id] || 0;
-      const card = document.createElement("div");
-      card.className = "dish-price-card";
-      card.innerHTML = `
-        <div class="dish-info">
-          <div class="veg-dish-name">
-            <span class="veg-dot" aria-hidden="true"></span>
-            <span>${dish.name}</span>
-          </div>
-          <div class="dish-price-tag">₹${dish.price}</div>
-        </div>
-        <div class="qty-stepper" aria-label="Quantity for ${dish.name}">
-          <button type="button" class="qty-btn" onclick="updateItemQty('${dish.id}', -1)" aria-label="Decrease ${dish.name}">−</button>
-          <span class="qty-count">${qty}</span>
-          <button type="button" class="qty-btn plus" onclick="updateItemQty('${dish.id}', 1)" aria-label="Increase ${dish.name}">+</button>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-
-    block.appendChild(grid);
-    container.appendChild(block);
-  });
-}
-
-function syncPdfViewer() {
-  const loc = getSelectedLocation();
-  const meta = OUTLET_META[loc];
-
-  const iframe = document.getElementById("menu-pdf-frame");
-  const openLink = document.getElementById("open-pdf-direct");
-  const label = document.getElementById("active-pdf-outlet");
-
-  if (iframe) iframe.src = meta.pdfFile;
-  if (openLink) openLink.href = meta.pdfFile;
-  if (label) label.textContent = `${meta.label} (${meta.menuNote})`;
-}
-
-function updateOrderSummaryBar() {
-  const barText = document.getElementById("bar-order-summary");
-  const loc = getSelectedLocation();
-  const meta = OUTLET_META[loc];
-  const { totalCount, totalAmount } = getCartBreakdown(loc);
-
-  if (barText) {
-    barText.innerHTML = `<strong>${meta.label}</strong> • ${totalCount} item${totalCount === 1 ? "" : "s"} • <strong>₹${totalAmount}</strong>`;
-  }
-}
-
-function buildWhatsAppMessage({ loc, customerName = "", customerAddress = "", paymentNote = "" }) {
-  const meta = OUTLET_META[loc];
-  const { items, totalAmount } = getCartBreakdown(loc);
-
-  const lines = [`*New Order — Gupta Sandwich (${meta.label} Outlet)*`, ""];
-
-  if (items.length > 0) {
-    items.forEach((it) => {
-      lines.push(`• ${it.qty}x ${it.name} — ₹${it.subtotal}`);
-    });
-    lines.push("", `*Total Bill: ₹${totalAmount}*`);
-  } else {
-    lines.push("• (No items selected yet — please confirm items)");
+    init();
   }
 
-  if (paymentNote) lines.push(`Payment Mode: ${paymentNote}`);
-  lines.push(`Customer Name: ${customerName}`);
-  lines.push(`Delivery Address / Pickup: ${customerAddress}`);
-
-  return lines.join("\n");
-}
-
-function sendWhatsAppOrder(customOptions = {}) {
-  const loc = customOptions.loc || getSelectedLocation();
-  const meta = OUTLET_META[loc];
-  const message = buildWhatsAppMessage({ ...customOptions, loc });
-  const url = `https://wa.me/${meta.phone}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-function syncLocationUI() {
-  const loc = getSelectedLocation();
-
-  document.querySelectorAll("[data-select-location]").forEach((btn) => {
-    const isCurrent = btn.getAttribute("data-select-location") === loc;
-    btn.classList.toggle("active", isCurrent);
-    btn.setAttribute("aria-pressed", String(isCurrent));
-  });
-
-  const activeLocSpan = document.getElementById("current-location-label");
-  if (activeLocSpan) activeLocSpan.textContent = loc;
-
-  renderMenuItems();
-  syncPdfViewer();
-  updateOrderSummaryBar();
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("[data-select-location]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setSelectedLocation(btn.getAttribute("data-select-location"));
-    });
-  });
-  syncLocationUI();
-});
-```[cite: 8, 10, 11, 12]
-
-Paste this into `app.js` on GitHub and click **Commit changes**—every dish, price, and `+` / `−` quantity button will update live on `menu.html` and `contact.html`[cite: 8, 10, 11, 12].
+  // Expose minimal helpers if inline handlers call them
+  window.getSelectedLocation = getLoc;
+  window.setSelectedLocation = setLoc;
+  window.sendWhatsAppOrder = sendWhatsApp;
+})();
