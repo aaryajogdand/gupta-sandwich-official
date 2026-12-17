@@ -5,7 +5,7 @@
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9137436271"
+      phone: "9702942672"
     },
     Kharghar: {
       label: "Kharghar",
@@ -22,6 +22,59 @@
       phone: "9702942672"
     }
   };
+
+  // Normalized dish name -> matching dish number(s) from the 28-dish reference list
+  const DISH_PHOTO_NUMBERS = {
+    "chilli cheese toast sandwich": ["01"],
+    "masala toast sandwich": ["02"],
+    "diet mint grill sandwich": ["03"],
+    "alu butter slice": ["04"],
+    "panini": ["05"],
+    "veg cheese panini": ["05"],
+    "multigrain panini": ["05"],
+    "mushroom cheese garlic bread": ["06"],
+    "paneer cheese garlic bread": ["07"],
+    "watermelon juice": ["08"],
+    "pineapple juice": ["09"],
+    "mango juice": ["10"],
+    "veg cheese pizza": ["11"],
+    "corn cheese garlic bread": ["12"],
+    "mint mojito": ["13"],
+    "blue curacao": ["14"],
+    "bhel puri": ["15", "28"],
+    "veg mayo cheese grill sandwich": ["16"],
+    "veg mayo cheese grilled sandwich": ["16"],
+    "tandoori paneer cheese grill sandwich": ["17", "22"],
+    "tandoori paneer cheese grill": ["17", "22"],
+    "ragada masala puri": ["18"],
+    "pani puri": ["19"],
+    "dahi batata puri": ["20"],
+    "veg masala cheese grill sandwich": ["21"],
+    "veg masala cheese grilled sandwich": ["21"],
+    "veg cheese grill sandwich": ["23"],
+    "veg cheese grilled sandwich": ["23"],
+    "diwani cheese grill sandwich": ["24"],
+    "diwani cheese grilled sandwich": ["24"],
+    "jam toast sandwich": ["25"],
+    "jam cheese toast sandwich": ["25"],
+    "jam butter toast sandwich": ["25"],
+    "chocolate toast sandwich": ["26"],
+    "veg toast sandwich": ["27"],
+    "sev puri": ["28"]
+  };
+
+  function normalizeName(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getDishNumberTag(dishName) {
+    const nums = DISH_PHOTO_NUMBERS[normalizeName(dishName)];
+    if (!nums || !nums.length) return "";
+    return nums.map((n) => `Dish #${n}`).join(" • ");
+  }
 
   const MENUS_BY_GROUP = {
     kharghar: [
@@ -566,6 +619,8 @@
 
       cat.items.forEach(([id, name, price]) => {
         const qty = cart[id] || 0;
+        const dishTag = getDishNumberTag(name);
+
         const card = document.createElement("div");
         card.className = "dish-price-card";
 
@@ -581,6 +636,14 @@
         priceEl.textContent = `₹${price}`;
 
         info.appendChild(nameRow);
+        if (dishTag) {
+          const badge = document.createElement("div");
+          badge.style.fontSize = "0.78rem";
+          badge.style.fontWeight = "800";
+          badge.style.color = "#b45309";
+          badge.textContent = dishTag;
+          info.appendChild(badge);
+        }
         info.appendChild(priceEl);
 
         const stepper = document.createElement("div");
@@ -616,108 +679,3 @@
       block.appendChild(grid);
       container.appendChild(block);
     });
-  }
-
-  function renderPdf() {
-    const loc = getLoc();
-    const meta = OUTLET_META[loc];
-    const iframe = document.getElementById("menu-pdf-frame");
-    const link = document.getElementById("open-pdf-direct");
-    const label = document.getElementById("active-pdf-outlet");
-
-    if (iframe) iframe.src = meta.pdfFile;
-    if (link) link.href = meta.pdfFile;
-    if (label) label.textContent = `${meta.label} (${meta.menuNote})`;
-  }
-
-  function renderSummary() {
-    const loc = getLoc();
-    const { items, count, total } = getBreakdown(loc);
-    const barEl = document.getElementById("bar-order-summary");
-    if (barEl) {
-      barEl.innerHTML = `<strong>${loc}</strong> • ${count} item${count === 1 ? "" : "s"} • <strong>₹${total}</strong>`;
-    }
-
-    const detailEl = document.getElementById("selected-items-preview");
-    if (detailEl) {
-      if (!items.length) {
-        detailEl.innerHTML = `<p style="opacity:0.75;">No items added yet for <strong>${loc}</strong>. You can still send on WhatsApp or go back to add items.</p>`;
-      } else {
-        detailEl.innerHTML = items
-          .map((it) => `<div style="padding:4px 0; border-bottom:1px solid #e6d8c5;">${it.qty}x <strong>${it.name}</strong> — ₹${it.subtotal}</div>`)
-          .join("");
-      }
-    }
-  }
-
-  function buildMessage(opts) {
-    const loc = opts && opts.loc ? opts.loc : getLoc();
-    const { items, total } = getBreakdown(loc);
-    const customerName = (opts && opts.customerName) || "";
-    const customerAddress = (opts && opts.customerAddress) || "";
-    const paymentNote = (opts && opts.paymentNote) || "";
-
-    const lines = [`*New Order — Gupta Sandwich (${loc} Outlet)*`, ""];
-    if (items.length > 0) {
-      items.forEach((it) => lines.push(`• ${it.qty}x ${it.name} — ₹${it.subtotal}`));
-      lines.push("", `*Total Bill: ₹${total}*`);
-    } else {
-      lines.push("• (No items selected yet)");
-    }
-    if (paymentNote) lines.push(`Payment Mode: ${paymentNote}`);
-    lines.push(`Customer Name: ${customerName}`);
-    lines.push(`Delivery Address / Pickup: ${customerAddress}`);
-    return lines.join("\n");
-  }
-
-  function sendWhatsApp(opts) {
-    const loc = opts && opts.loc ? opts.loc : getLoc();
-    const phone = OUTLET_META[loc].phone;
-    const text = encodeURIComponent(buildMessage(opts));
-    window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
-  }
-
-  function refreshAll() {
-    const loc = getLoc();
-    document.querySelectorAll("[data-select-location]").forEach((btn) => {
-      const match = btn.getAttribute("data-select-location") === loc;
-      btn.classList.toggle("active", match);
-      btn.setAttribute("aria-pressed", String(match));
-    });
-
-    const locLabel = document.getElementById("current-location-label");
-    if (locLabel) locLabel.textContent = loc;
-
-    renderDishes();
-    renderPdf();
-    renderSummary();
-  }
-
-  function bindLocationButtons() {
-    document.querySelectorAll("[data-select-location]").forEach((btn) => {
-      if (btn.dataset.boundLoc === "1") return;
-      btn.dataset.boundLoc = "1";
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const targetLoc = btn.getAttribute("data-select-location");
-        setLoc(targetLoc);
-      });
-    });
-  }
-
-  function init() {
-    bindLocationButtons();
-    refreshAll();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-
-  // Expose minimal helpers if inline handlers call them
-  window.getSelectedLocation = getLoc;
-  window.setSelectedLocation = setLoc;
-  window.sendWhatsAppOrder = sendWhatsApp;
-})();
