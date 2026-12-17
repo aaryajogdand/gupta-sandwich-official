@@ -3,76 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menu PDF | Gupta Sandwich & Snacks Corner</title>
+  <title>Official Menu PDF — Gupta Sandwich & Snacks Corner</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="nav-wrap">
-      <a href="index.html" class="brand-link">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="brand-badge" />
-        <div class="brand-title">
-          <strong>Gupta Sandwich & Snacks</strong>
-          <span>Pure Veg • Navi Mumbai</span>
+      <a href="index.html" class="brand-box">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="logo-full-nav" />
+        <div class="brand-meta">
+          <strong>Gupta Sandwich &amp; Snacks Corner</strong>
+          <span>Pure Veg • Nerul, Kharghar &amp; Ulwe</span>
         </div>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-menu">
         <a href="index.html">Welcome</a>
-        <a href="menu.html">Location & Menu</a>
+        <a href="menu.html">Order Menu</a>
         <a href="physical-menu.html" class="active">Menu PDF</a>
-        <a href="contact.html">Outlets</a>
-        <a href="menu.html" class="nav-cta">Order Now →</a>
+        <a href="contact.html">Contact &amp; WhatsApp</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="location-panel">
-      <div class="location-panel-text">
-        <h2>Select Outlet PDF</h2>
-        <p id="active-branch-label">Selected: Nerul (Nerul & Kharghar Menu)</p>
+  <main class="page-container">
+    <section class="step-card">
+      <span class="step-badge">Step 1 • Select Outlet</span>
+      <h1 class="step-title">Official Menu Card (PDF)</h1>
+      <p class="step-desc">Switch between Nerul, Kharghar, and Ulwe to view the matching menu PDF.</p>
+
+      <div class="location-picker-grid" style="margin-bottom: 18px;">
+        <button type="button" class="loc-btn" data-select-location="Nerul">
+          <strong>Nerul</strong>
+          <span>Nerul &amp; Kharghar Menu</span>
+        </button>
+        <button type="button" class="loc-btn" data-select-location="Kharghar">
+          <strong>Kharghar</strong>
+          <span>Nerul &amp; Kharghar Menu</span>
+        </button>
+        <button type="button" class="loc-btn" data-select-location="Ulwe">
+          <strong>Ulwe</strong>
+          <span>Ulwe Menu</span>
+        </button>
       </div>
-      <div class="loc-pills">
-        <button class="loc-pill" data-branch="nerul" onclick="setBranch('nerul')">Nerul</button>
-        <button class="loc-pill" data-branch="kharghar" onclick="setBranch('kharghar')">Kharghar</button>
-        <button class="loc-pill" data-branch="ulwe" onclick="setBranch('ulwe')">Ulwe</button>
+
+      <p class="step-desc" style="margin-bottom: 10px;">
+        Showing: <strong id="active-pdf-outlet">Nerul (Nerul &amp; Kharghar Menu)</strong>
+      </p>
+      <a id="open-pdf-direct" href="assets/menu-kharghar.pdf" target="_blank" rel="noopener noreferrer" class="btn-amber">
+        Open Full Menu PDF ↗
+      </a>
+
+      <div class="pdf-frame-wrap">
+        <iframe id="menu-pdf-frame" src="assets/menu-kharghar.pdf" title="Outlet Menu PDF"></iframe>
       </div>
     </section>
-
-    <div class="pdf-card">
-      <h2 class="section-title" id="pdf-title">Official Menu Card</h2>
-      <p style="font-size:13px; color:#64646e; margin-top:4px;">
-        If the preview below is blank on your browser or phone, tap <strong>Open Full Menu PDF</strong> to view it directly.
-      </p>
-      <div class="pdf-actions">
-        <a id="pdf-open-btn" href="assets/menu-kharghar.pdf" target="_blank" rel="noopener" class="btn-amber">📄 Open Full Menu PDF</a>
-        <a id="pdf-download-btn" href="assets/menu-kharghar.pdf" download class="btn-dark-glass" style="color:#18181b; background:#fff; border-color:#d4d4d8;">⬇ Download PDF</a>
-      </div>
-      <iframe id="pdf-frame" class="pdf-frame" src="assets/menu-kharghar.pdf" title="Menu Card PDF"></iframe>
-    </div>
   </main>
 
-  <div class="cart-bar" id="cart-bar">
-    <div class="cart-summary">
-      <span id="cart-count">0 Items</span>
-      <strong id="cart-total">₹0</strong>
-    </div>
-    <button class="wa-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp →</button>
-  </div>
-
   <script src="app.js"></script>
-  <script>
-    function syncPdf() {
-      const branch = BRANCHES[selectedBranch];
-      document.getElementById("pdf-title").innerText = `Official Menu Card — ${branch.name}`;
-      document.getElementById("pdf-open-btn").href = branch.pdfFile;
-      document.getElementById("pdf-download-btn").href = branch.pdfFile;
-      document.getElementById("pdf-frame").src = branch.pdfFile;
-    }
-    function onBranchChanged() {
-      syncPdf();
-    }
-    syncPdf();
-  </script>
 </body>
 </html>
