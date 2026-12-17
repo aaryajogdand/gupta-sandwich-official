@@ -3,112 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Choose Location & Menu | Gupta Sandwich & Snacks Corner</title>
+  <title>Order Menu — Gupta Sandwich & Snacks Corner</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="nav-wrap">
-      <a href="index.html" class="brand-link">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="brand-badge" />
-        <div class="brand-title">
-          <strong>Gupta Sandwich & Snacks</strong>
-          <span>Pure Veg • Navi Mumbai</span>
+      <a href="index.html" class="brand-box">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="logo-full-nav" />
+        <div class="brand-meta">
+          <strong>Gupta Sandwich &amp; Snacks Corner</strong>
+          <span>Pure Veg • Nerul, Kharghar &amp; Ulwe</span>
         </div>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-menu">
         <a href="index.html">Welcome</a>
-        <a href="menu.html" class="active">Location & Menu</a>
+        <a href="menu.html" class="active">Order Menu</a>
         <a href="physical-menu.html">Menu PDF</a>
-        <a href="contact.html">Outlets</a>
-        <a href="menu.html" class="nav-cta">Order Now →</a>
+        <a href="contact.html">Contact &amp; WhatsApp</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="location-panel">
-      <div class="location-panel-text">
-        <h2>Step 1: Choose Your Location</h2>
-        <p id="active-branch-label">Selected: Nerul (Nerul & Kharghar Menu)</p>
-      </div>
-      <div class="loc-pills">
-        <button class="loc-pill" data-branch="nerul" onclick="setBranch('nerul')">Nerul</button>
-        <button class="loc-pill" data-branch="kharghar" onclick="setBranch('kharghar')">Kharghar</button>
-        <button class="loc-pill" data-branch="ulwe" onclick="setBranch('ulwe')">Ulwe</button>
+  <main class="page-container">
+    <div class="doodle-band" aria-hidden="true">
+      <svg viewBox="0 0 48 32" class="doodle-svg">
+        <path d="M6 15 L24 5 L42 15 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+        <rect x="7" y="21" width="34" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="2.2" />
+      </svg>
+      <span class="doodle-tag">Pick Your Outlet • Adjust Quantities</span>
+      <svg viewBox="0 0 32 32" class="doodle-svg">
+        <path d="M16 4 L18.8 13.2 L28 16 L18.8 18.8 L16 28 L13.2 18.8 L4 16 L13.2 13.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <!-- Step 1: Choose Location -->
+    <section class="step-card">
+      <span class="step-badge">Step 1</span>
+      <h1 class="step-title">Choose Your Location</h1>
+      <p class="step-desc">Tap your nearest outlet to load its exact menu and pricing.</p>
+
+      <div class="location-picker-grid">
+        <button type="button" class="loc-btn" data-select-location="Nerul">
+          <strong>Nerul</strong>
+          <span>Nerul &amp; Kharghar Menu</span>
+        </button>
+        <button type="button" class="loc-btn" data-select-location="Kharghar">
+          <strong>Kharghar</strong>
+          <span>Nerul &amp; Kharghar Menu</span>
+        </button>
+        <button type="button" class="loc-btn" data-select-location="Ulwe">
+          <strong>Ulwe</strong>
+          <span>Ulwe Menu</span>
+        </button>
       </div>
     </section>
 
-    <div class="section-head">
-      <h2 class="section-title">Step 2: Pick From the Menu</h2>
-      <span class="section-sub">Nerul & Kharghar share one menu • Ulwe has its own menu</span>
-    </div>
+    <!-- Step 2: Dish Names, Prices & Quantity Controls -->
+    <section class="step-card">
+      <span class="step-badge">Step 2</span>
+      <h2 class="step-title">Menu — <span id="current-location-label">Nerul</span></h2>
+      <p class="step-desc">Use <strong>−</strong> and <strong>+</strong> to set how many of each item you want.</p>
 
-    <div class="tabs" id="cat-tabs"></div>
-    <div class="grid" id="menu-grid"></div>
+      <div id="menu-items-container"></div>
+    </section>
+
+    <!-- Actual Menu PDF Preview for Selected Outlet -->
+    <section class="step-card">
+      <span class="step-badge">Official Menu Card</span>
+      <h2 class="step-title">Actual Menu PDF — <span id="active-pdf-outlet">Nerul (Nerul &amp; Kharghar Menu)</span></h2>
+      <p class="step-desc">Browse the original menu card right here or open it in a new tab.</p>
+      <div class="hero-btns" style="justify-content: flex-start; margin-bottom: 12px;">
+        <a id="open-pdf-direct" href="assets/menu-kharghar.pdf" target="_blank" rel="noopener noreferrer" class="btn-amber">
+          Open Full Menu PDF ↗
+        </a>
+        <a href="contact.html" class="btn-dark-outline" style="color: var(--ink); background: var(--bg-warm); border-color: var(--line);">
+          Proceed to Location &amp; WhatsApp Order →
+        </a>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="menu-pdf-frame" src="assets/menu-kharghar.pdf" title="Official Outlet Menu PDF"></iframe>
+      </div>
+    </section>
   </main>
 
-  <div class="cart-bar" id="cart-bar">
-    <div class="cart-summary">
-      <span id="cart-count">0 Items</span>
-      <strong id="cart-total">₹0</strong>
+  <div class="sticky-order-bar">
+    <div class="sticky-order-inner">
+      <div id="bar-order-summary"><strong>Nerul</strong> • 0 items • <strong>₹0</strong></div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="contact.html" class="btn-amber" style="padding: 10px 16px; font-size: 0.92rem;">Confirm Location &amp; Order →</a>
+        <button type="button" class="btn-whatsapp" onclick="sendWhatsAppOrder()">Send WhatsApp Order</button>
+      </div>
     </div>
-    <button class="wa-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp →</button>
   </div>
 
   <script src="app.js"></script>
-  <script>
-    const TAB_SETS = {
-      nerul_kharghar: [
-        { key: "all", label: "All Items" },
-        { key: "sandwiches", label: "Sandwiches" },
-        { key: "grilled", label: "Grilled Sandwiches" },
-        { key: "pizza-panini", label: "Pizza & Panini" },
-        { key: "chaat-bread", label: "Chaat & Garlic Bread" },
-        { key: "drinks", label: "Mocktails & Juices" },
-        { key: "shakes-desserts", label: "Shakes, Boba & Brownies" },
-        { key: "addons", label: "Add Ons" }
-      ],
-      ulwe: [
-        { key: "all", label: "All Items" },
-        { key: "sandwiches", label: "Sandwiches" },
-        { key: "grilled", label: "Grilled Sandwiches" },
-        { key: "pizza-panini", label: "Pizza & Panini" },
-        { key: "snacks-chaat", label: "Chaat, Fries, Maggi, Pasta & Buns" },
-        { key: "drinks", label: "Mocktails, Tea, Coffee & Shakes" }
-      ]
-    };
-
-    let currentCat = "all";
-
-    function renderTabs() {
-      const group = BRANCHES[selectedBranch].menuGroup;
-      const tabs = TAB_SETS[group] || [{ key: "all", label: "All Items" }];
-      if (!tabs.some(t => t.key === currentCat)) currentCat = "all";
-      document.getElementById("cat-tabs").innerHTML = tabs.map(t =>
-        `<button class="tab ${t.key === currentCat ? "active" : ""}" onclick="selectCat('${t.key}')">${t.label}</button>`
-      ).join("");
-    }
-
-    function selectCat(cat) {
-      currentCat = cat;
-      renderTabs();
-      renderCurrentPageMenu();
-    }
-
-    function renderCurrentPageMenu() {
-      const list = getActiveMenu();
-      const filtered = currentCat === "all" ? list : list.filter(i => i.cat === currentCat);
-      document.getElementById("menu-grid").innerHTML = filtered.map(createCardHTML).join("");
-    }
-
-    function onBranchChanged() {
-      renderTabs();
-      renderCurrentPageMenu();
-    }
-
-    renderTabs();
-    renderCurrentPageMenu();
-  </script>
 </body>
 </html>
