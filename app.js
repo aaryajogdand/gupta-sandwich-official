@@ -5,7 +5,7 @@
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9702942672"
+      phone: "9137436271"
     },
     Kharghar: {
       label: "Kharghar",
