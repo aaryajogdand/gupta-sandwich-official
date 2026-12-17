@@ -5,23 +5,24 @@
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9920294267"
-      phone: "7738602425"
+      phone: "919920294267",
+      phones: ["919920294267", "917738602425"]
     },
     Kharghar: {
       label: "Kharghar",
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9702942672"
+      phone: "919702942672",
+      phones: ["919702942672"]
     },
     Ulwe: {
       label: "Ulwe",
       menuGroup: "ulwe",
       pdfFile: "assets/menu-ulwe.pdf",
       menuNote: "Ulwe Menu",
-      phone: "91364 64267"
-      phone: " 91364 64268"
+      phone: "919136464267",
+      phones: ["919136464267", "919136464268"]
     }
   };
 
@@ -143,7 +144,7 @@
           ["nk-038", "Mini Veg Mayo Cheese Grilled Sand.", 150],
           ["nk-039", "Mini Chilli Cheese Grill Sandwich", 150],
           ["nk-040", "Mini Veg Masala Cheese Grilled Sand.", 150],
-          ["nk-041", "Mini Mushroom Cheese Grill Sand.", 160],
+          ["nk-041", "Mini Mushroom Cheese Grilled Sand.", 160],
           ["nk-042", "Mini Corn Cheese Grill Sandwich", 160],
           ["nk-043", "Mini Veg Mayo Masala Cheese Grill", 170],
           ["nk-044", "Mini Chilli Paneer Cheese Grill Sand.", 170],
@@ -593,241 +594,3 @@
     let total = 0;
 
     Object.keys(cart).forEach((id) => {
-      const qty = Number(cart[id]) || 0;
-      const dish = findDish(meta.menuGroup, id);
-      if (dish && qty > 0) {
-        const sub = dish.price * qty;
-        items.push({ id: dish.id, name: dish.name, price: dish.price, qty: qty, subtotal: sub });
-        count += qty;
-        total += sub;
-      }
-    });
-
-    return { loc, meta, items, count, total };
-  }
-
-  function renderDishes() {
-    const container = document.getElementById("menu-items-container");
-    if (!container) return;
-
-    const loc = getLoc();
-    const meta = OUTLET_META[loc];
-    const cart = getCartForLoc(loc);
-    const cats = MENUS_BY_GROUP[meta.menuGroup] || [];
-
-    container.innerHTML = "";
-
-    cats.forEach((cat) => {
-      const block = document.createElement("div");
-      block.className = "menu-section-block";
-
-      const h3 = document.createElement("h3");
-      h3.className = "menu-category-heading";
-      h3.textContent = cat.category;
-      block.appendChild(h3);
-
-      const grid = document.createElement("div");
-      grid.className = "dish-price-grid";
-
-      cat.items.forEach(([id, name, price]) => {
-        const qty = cart[id] || 0;
-        const dishImgSrc = getDishImage(name);
-        const dishTag = getDishTagText(name);
-
-        const card = document.createElement("div");
-        card.className = "dish-price-card";
-        card.style.display = "flex";
-        card.style.alignItems = "center";
-        card.style.justifyContent = "space-between";
-        card.style.gap = "12px";
-
-        const leftWrap = document.createElement("div");
-        leftWrap.style.display = "flex";
-        leftWrap.style.alignItems = "center";
-        leftWrap.style.gap = "12px";
-
-        if (dishImgSrc) {
-          const thumb = document.createElement("img");
-          thumb.src = dishImgSrc;
-          thumb.alt = name;
-          thumb.loading = "lazy";
-          thumb.style.width = "64px";
-          thumb.style.height = "64px";
-          thumb.style.objectFit = "cover";
-          thumb.style.borderRadius = "10px";
-          thumb.style.flexShrink = "0";
-          thumb.onerror = function () {
-            this.remove();
-          };
-          leftWrap.appendChild(thumb);
-        }
-
-        const info = document.createElement("div");
-        info.className = "dish-info";
-
-        const nameRow = document.createElement("div");
-        nameRow.className = "veg-dish-name";
-        nameRow.textContent = name;
-
-        const priceEl = document.createElement("div");
-        priceEl.className = "dish-price-tag";
-        priceEl.textContent = `₹${price}`;
-
-        info.appendChild(nameRow);
-        if (dishTag) {
-          const tagEl = document.createElement("div");
-          tagEl.style.fontSize = "0.75rem";
-          tagEl.style.fontWeight = "800";
-          tagEl.style.color = "#b45309";
-          tagEl.textContent = dishTag;
-          info.appendChild(tagEl);
-        }
-        info.appendChild(priceEl);
-
-        leftWrap.appendChild(info);
-
-        const stepper = document.createElement("div");
-        stepper.className = "qty-stepper";
-
-        const minusBtn = document.createElement("button");
-        minusBtn.type = "button";
-        minusBtn.className = "qty-btn";
-        minusBtn.textContent = "−";
-        minusBtn.setAttribute("aria-label", `Decrease ${name}`);
-        minusBtn.addEventListener("click", () => changeQty(id, -1));
-
-        const countSpan = document.createElement("span");
-        countSpan.className = "qty-count";
-        countSpan.textContent = String(qty);
-
-        const plusBtn = document.createElement("button");
-        plusBtn.type = "button";
-        plusBtn.className = "qty-btn plus";
-        plusBtn.textContent = "+";
-        plusBtn.setAttribute("aria-label", `Increase ${name}`);
-        plusBtn.addEventListener("click", () => changeQty(id, 1));
-
-        stepper.appendChild(minusBtn);
-        stepper.appendChild(countSpan);
-        stepper.appendChild(plusBtn);
-
-        card.appendChild(leftWrap);
-        card.appendChild(stepper);
-        grid.appendChild(card);
-      });
-
-      block.appendChild(grid);
-      container.appendChild(block);
-    });
-  }
-
-  function renderPdf() {
-    const loc = getLoc();
-    const meta = OUTLET_META[loc];
-    const iframe = document.getElementById("menu-pdf-frame");
-    const link = document.getElementById("open-pdf-direct");
-    const label = document.getElementById("active-pdf-outlet");
-
-    if (iframe) iframe.src = meta.pdfFile;
-    if (link) link.href = meta.pdfFile;
-    if (label) label.textContent = `${meta.label} (${meta.menuNote})`;
-  }
-
-  function renderSummary() {
-    const loc = getLoc();
-    const { items, count, total } = getBreakdown(loc);
-    const barEl = document.getElementById("bar-order-summary");
-    if (barEl) {
-      barEl.innerHTML = `<strong>${loc}</strong> • ${count} item${count === 1 ? "" : "s"} • <strong>₹${total}</strong>`;
-    }
-
-    const detailEl = document.getElementById("selected-items-preview");
-    if (detailEl) {
-      if (!items.length) {
-        detailEl.innerHTML = `<p style="opacity:0.75;">No items added yet for <strong>${loc}</strong>.</p>`;
-      } else {
-        detailEl.innerHTML = items
-          .map((it) => {
-            const tag = getDishTagText(it.name);
-            const tagLabel = tag ? ` [${tag}]` : "";
-            return `<div style="padding:4px 0; border-bottom:1px solid #e6d8c5;">${it.qty}x <strong>${it.name}</strong>${tagLabel} — ₹${it.subtotal}</div>`;
-          })
-          .join("");
-      }
-    }
-  }
-
-  function buildMessage(opts) {
-    const loc = opts && opts.loc ? opts.loc : getLoc();
-    const { items, total } = getBreakdown(loc);
-    const customerName = (opts && opts.customerName) || "";
-    const customerAddress = (opts && opts.customerAddress) || "";
-    const paymentNote = (opts && opts.paymentNote) || "";
-
-    const lines = [`*New Order — Gupta Sandwich (${loc} Outlet)*`, ""];
-    if (items.length > 0) {
-      items.forEach((it) => {
-        const tag = getDishTagText(it.name);
-        const tagLabel = tag ? ` (${tag})` : "";
-        lines.push(`• ${it.qty}x ${it.name}${tagLabel} — ₹${it.subtotal}`);
-      });
-      lines.push("", `*Total Bill: ₹${total}*`);
-    } else {
-      lines.push("• (No items selected yet)");
-    }
-    if (paymentNote) lines.push(`Payment Method: ${paymentNote}`);
-    lines.push(`Customer Name: ${customerName}`);
-    lines.push(`Delivery Address / Pickup: ${customerAddress}`);
-    return lines.join("\n");
-  }
-
-  function sendWhatsApp(opts) {
-    const loc = opts && opts.loc ? opts.loc : getLoc();
-    const phone = OUTLET_META[loc].phone;
-    const text = encodeURIComponent(buildMessage(opts));
-    window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
-  }
-
-  function refreshAll() {
-    const loc = getLoc();
-    document.querySelectorAll("[data-select-location]").forEach((btn) => {
-      const match = btn.getAttribute("data-select-location") === loc;
-      btn.classList.toggle("active", match);
-      btn.setAttribute("aria-pressed", String(match));
-    });
-
-    const locLabel = document.getElementById("current-location-label");
-    if (locLabel) locLabel.textContent = loc;
-
-    renderDishes();
-    renderPdf();
-    renderSummary();
-  }
-
-  function bindLocationButtons() {
-    document.querySelectorAll("[data-select-location]").forEach((btn) => {
-      if (btn.dataset.boundLoc === "1") return;
-      btn.dataset.boundLoc = "1";
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const targetLoc = btn.getAttribute("data-select-location");
-        setLoc(targetLoc);
-      });
-    });
-  }
-
-  function init() {
-    bindLocationButtons();
-    refreshAll();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-
-  window.getSelectedLocation = getLoc;
-  window.setSelectedLocation = setLoc;
-  window.sendWhatsAppOrder = sendWhatsApp;
-})();
