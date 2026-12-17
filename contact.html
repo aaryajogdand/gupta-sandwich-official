@@ -24,24 +24,6 @@
       border-color: #d97706;
       background: #fef3c7;
     }
-    .upi-box {
-      display: none;
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1.5px solid #e6d8c5;
-      background: #fffdf9;
-    }
-    .upi-box.visible {
-      display: block;
-    }
-    .upi-box img {
-      max-width: 240px;
-      width: 100%;
-      border-radius: 12px;
-      display: block;
-      margin-top: 10px;
-    }
 
     /* Quick Review Pop-up Modal */
     .review-modal-overlay {
@@ -125,21 +107,21 @@
 
   <main class="page-container">
     <section class="step-card">
-      <h1 class="step-title">Your Selected Items</h1>
+      <h1 class="step-title">What You Ordered</h1>
       <div id="selected-items-preview"></div>
     </section>
 
     <section class="step-card">
-      <h2 class="step-title">Choose Payment Method</h2>
-      <p class="step-desc">Tap Cash on Delivery</p>
-
+      <h2 class="step-title">Payment Method</h2>
+      <p class="step-desc">Cash on Delivery only</p>
       <div class="pay-choice-row" role="group" aria-label="Payment method">
         <button type="button" id="btn-pay-cod" class="pay-choice-btn active" onclick="choosePayment('Cash on Delivery')">
           Cash on Delivery
         </button>
       </div>
 
-      <form id="order-form" style="margin-top: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <h2 class="step-title">Customer Details &amp; WhatsApp Order</h2>
+      <form id="order-form" style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
         <label>
           <strong>Your Name</strong><br />
           <input type="text" id="cust-name" required style="width: 100%; padding: 10px; margin-top: 4px;" />
@@ -180,23 +162,14 @@
 
   <script src="app.js"></script>
   <script>
-    let selectedPayment = "Cash on Delivery";
+    const selectedPayment = "Cash on Delivery";
     let reviewRating = 0;
     let reviewShown = false;
 
-    function choosePayment(method) {
-      selectedPayment = method;
+    function choosePayment() {
       const codBtn = document.getElementById("btn-pay-cod");
-      const upiBtn = document.getElementById("btn-pay-upi");
-      const upiBox = document.getElementById("upi-details-box");
-
-      codBtn.classList.toggle("active", method === "Cash on Delivery");
-      upiBtn.classList.toggle("active", method === "UPI");
-      upiBox.classList.toggle("visible", method === "UPI");
-
-      if (!reviewShown) {
-        reviewShown = true;
-        openReviewModal();
+      if (codBtn) {
+        codBtn.classList.add("active");
       }
     }
 
@@ -221,10 +194,18 @@
       const comment = document.getElementById("review-comment").value.trim();
       localStorage.setItem(
         "gupta_last_review",
-        JSON.stringify({ rating: reviewRating, comment: comment, payment: selectedPayment, time: new Date().toISOString() })
+        JSON.stringify({
+          rating: reviewRating,
+          comment: comment,
+          payment: selectedPayment,
+          time: new Date().toISOString()
+        })
       );
       document.getElementById("review-thanks").style.display = "block";
-      setTimeout(closeReviewModal, 800);
+      setTimeout(() => {
+        document.getElementById("review-thanks").style.display = "none";
+        closeReviewModal();
+      }, 800);
     }
 
     document.getElementById("review-modal").addEventListener("click", (e) => {
@@ -239,6 +220,11 @@
         customerAddress: document.getElementById("cust-address").value.trim(),
         paymentNote: selectedPayment
       });
+
+      if (!reviewShown) {
+        reviewShown = true;
+        openReviewModal();
+      }
     });
   </script>
 </body>
