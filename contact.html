@@ -42,13 +42,73 @@
       display: block;
       margin-top: 10px;
     }
+
+    /* Quick Review Pop-up Modal */
+    .review-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 6, 0.55);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .review-modal-overlay.open {
+      display: flex;
+    }
+    .review-modal-card {
+      background: #fffdf9;
+      border: 1.5px solid #e6d8c5;
+      border-radius: 16px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      text-align: center;
+    }
+    .review-modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+    .review-modal-card p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .star-btn {
+      font-size: 1.9rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #d6c7b2;
+      padding: 2px 4px;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star-btn.selected,
+    .star-btn:hover {
+      color: #f59e0b;
+      transform: scale(1.12);
+    }
+    .review-modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="nav-wrap">
       <a href="index.html" class="brand-box">
-        <img src="assets/logo.jpg" alt="Gupta Sandwich & Snacks Corner Logo" class="logo-full-nav" />
+        <img src="assets/logo.jpg" alt="Gupta Sandwich &amp; Snacks Corner Logo" class="logo-full-nav" />
         <div class="brand-meta">
           <strong>Gupta Sandwich &amp; Snacks Corner</strong>
           <span>Pure Veg • Nerul, Kharghar &amp; Ulwe</span>
@@ -104,9 +164,34 @@
     </section>
   </main>
 
+  <!-- Quick Review Pop-up -->
+  <div id="review-modal" class="review-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="review-modal-card">
+      <h3 id="review-modal-title">Quick Review</h3>
+      <p>How easy was it to order with us today?</p>
+      <div class="star-row" role="group" aria-label="Rate your experience">
+        <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+        <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+        <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+        <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+        <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <textarea id="review-comment" rows="2" placeholder="Any quick feedback? (optional)" style="width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #d6c7b2;"></textarea>
+      <div id="review-thanks" style="display:none; color:#15803d; font-weight:700; margin-top:8px;">
+        Thanks for your feedback!
+      </div>
+      <div class="review-modal-actions">
+        <button type="button" class="pay-choice-btn" onclick="closeReviewModal()">Skip</button>
+        <button type="button" class="btn-amber" onclick="submitReview()">Submit</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
   <script>
     let selectedPayment = "Cash on Delivery";
+    let reviewRating = 0;
+    let reviewShown = false;
 
     function choosePayment(method) {
       selectedPayment = method;
@@ -117,7 +202,43 @@
       codBtn.classList.toggle("active", method === "Cash on Delivery");
       upiBtn.classList.toggle("active", method === "UPI");
       upiBox.classList.toggle("visible", method === "UPI");
+
+      if (!reviewShown) {
+        reviewShown = true;
+        openReviewModal();
+      }
     }
+
+    function openReviewModal() {
+      document.getElementById("review-modal").classList.add("open");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("review-modal").classList.remove("open");
+    }
+
+    document.querySelectorAll(".star-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        reviewRating = Number(btn.getAttribute("data-star"));
+        document.querySelectorAll(".star-btn").forEach((b) => {
+          b.classList.toggle("selected", Number(b.getAttribute("data-star")) <= reviewRating);
+        });
+      });
+    });
+
+    function submitReview() {
+      const comment = document.getElementById("review-comment").value.trim();
+      localStorage.setItem(
+        "gupta_last_review",
+        JSON.stringify({ rating: reviewRating, comment: comment, payment: selectedPayment, time: new Date().toISOString() })
+      );
+      document.getElementById("review-thanks").style.display = "block";
+      setTimeout(closeReviewModal, 800);
+    }
+
+    document.getElementById("review-modal").addEventListener("click", (e) => {
+      if (e.target.id === "review-modal") closeReviewModal();
+    });
 
     document.getElementById("order-form").addEventListener("submit", function (e) {
       e.preventDefault();
