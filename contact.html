@@ -131,21 +131,12 @@
 
     <section class="step-card">
       <h2 class="step-title">Choose Payment Method</h2>
-      <p class="step-desc">Tap Cash on Delivery or UPI below.</p>
+      <p class="step-desc">Tap Cash on Delivery</p>
 
       <div class="pay-choice-row" role="group" aria-label="Payment method">
         <button type="button" id="btn-pay-cod" class="pay-choice-btn active" onclick="choosePayment('Cash on Delivery')">
           Cash on Delivery
         </button>
-        <button type="button" id="btn-pay-upi" class="pay-choice-btn" onclick="choosePayment('UPI')">
-          UPI
-        </button>
-      </div>
-
-      <div id="upi-details-box" class="upi-box">
-        <div><strong>Merchant Name:</strong> Gupta Sandwich and Snacks Corner</div>
-        <div><strong>UPI ID:</strong> <code>paytm.s3hz3zc@pty</code></div>
-        <img src="assets/upi-qr.jpg" alt="Paytm UPI QR Code for Gupta Sandwich and Snacks Corner" />
       </div>
 
       <form id="order-form" style="margin-top: 18px; display: flex; flex-direction: column; gap: 12px;">
