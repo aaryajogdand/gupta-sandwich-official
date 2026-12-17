@@ -5,6 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gupta Sandwich &amp; Snacks Corner — Pure Veg</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero-banner-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background-color: #23170d;
+      background-image: linear-gradient(rgba(22, 14, 7, 0.72), rgba(22, 14, 7, 0.82)), url("assets/hero-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      color: #fffaf2;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    .hero-banner-card .step-pill {
+      background: #f59e0b;
+      color: #1c1208;
+    }
+    .hero-banner-card .step-title,
+    .hero-banner-card .step-desc {
+      color: #fffaf2;
+    }
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .hero-logo-img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 250, 242, 0.35);
+      background: #fff;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -26,10 +62,25 @@
   </header>
 
   <main class="page-container">
+    <section class="hero-banner-card">
+      <div class="hero-brand-row">
+        <img src="assets/logo.jpg" alt="Gupta Sandwich &amp; Snacks Corner" class="hero-logo-img" />
+        <div>
+          <span class="step-pill">Pure Veg</span>
+          <h1 class="step-title" style="margin-top: 6px;">Gupta Sandwich &amp; Snacks Corner</h1>
+        </div>
+      </div>
+      <p class="step-desc">Sandwiches, grilled favorites, pizzas, chaat, shakes &amp; snacks across Nerul, Kharghar, and Ulwe.</p>
+      <div class="hero-btns" style="margin-top: 16px;">
+        <a href="menu.html" class="btn-amber">Browse Order Menu →</a>
+        <a href="contact.html" class="btn-dark-outline">Order &amp; Payment</a>
+      </div>
+    </section>
+
     <section class="step-card">
-      <span class="step-pill">Pure Veg</span>
-      <h1 class="step-title">Gupta Sandwich &amp; Snacks Corner</h1>
-      <p class="step-desc">Choose your nearest outlet to view the menu and order on WhatsApp.</p>
+      <span class="step-pill">Step 1</span>
+      <h2 class="step-title">Choose Your Location</h2>
+      <p class="step-desc">Select Nerul, Kharghar, or Ulwe to set your outlet menu.</p>
       <div class="location-grid">
         <button type="button" class="loc-btn" data-select-location="Nerul">
           <strong>Nerul</strong>
@@ -44,12 +95,6 @@
           <span>Ulwe Menu</span>
         </button>
       </div>
-      <div class="hero-btns" style="margin-top: 18px;">
-        <a href="menu.html" class="btn-amber">Browse Order Menu →</a>
-        <a href="contact.html" class="btn-dark-outline" style="color: var(--ink); border-color: var(--line);">
-          Order &amp; Payment
-        </a>
-      </div>
     </section>
 
     <section class="step-card">
@@ -58,6 +103,10 @@
       <div id="showcase-gallery" class="dish-price-grid"></div>
     </section>
   </main>
+
+  <footer class="site-footer" style="text-align: center; padding: 20px;">
+    <p>Gupta Sandwich &amp; Snacks Corner • Pure Veg • Nerul • Kharghar • Ulwe</p>
+  </footer>
 
   <script>
     (function () {
