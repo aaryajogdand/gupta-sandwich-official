@@ -5,7 +5,8 @@
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9920294267 / 7738602425"
+      phone: "9920294267"
+      phone: "7738602425"
     },
     Kharghar: {
       label: "Kharghar",
@@ -19,7 +20,8 @@
       menuGroup: "ulwe",
       pdfFile: "assets/menu-ulwe.pdf",
       menuNote: "Ulwe Menu",
-      phone: "91364 64267 / 91364 64268"
+      phone: "91364 64267"
+      phone: " 91364 64268"
     }
   };
 
