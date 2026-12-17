@@ -5,25 +5,25 @@
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9702942672"
+      phone: "919702942672"
     },
     Kharghar: {
       label: "Kharghar",
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9702942672"
+      phone: "919702942672"
     },
     Ulwe: {
       label: "Ulwe",
       menuGroup: "ulwe",
       pdfFile: "assets/menu-ulwe.pdf",
       menuNote: "Ulwe Menu",
-      phone: "9702942672"
+      phone: "919702942672"
     }
   };
 
-  // Normalized dish name -> matching dish number(s) from the 28-dish reference list
+  // Maps normalized dish name -> dish number(s) from the 28-dish sheet
   const DISH_PHOTO_NUMBERS = {
     "chilli cheese toast sandwich": ["01"],
     "masala toast sandwich": ["02"],
@@ -70,9 +70,19 @@
       .trim();
   }
 
-  function getDishNumberTag(dishName) {
-    const nums = DISH_PHOTO_NUMBERS[normalizeName(dishName)];
-    if (!nums || !nums.length) return "";
+  function getDishNums(dishName) {
+    return DISH_PHOTO_NUMBERS[normalizeName(dishName)] || [];
+  }
+
+  function getDishImage(dishName) {
+    const nums = getDishNums(dishName);
+    if (!nums.length) return "";
+    return `assets/dish-${nums[0]}.jpg`;
+  }
+
+  function getDishTagText(dishName) {
+    const nums = getDishNums(dishName);
+    if (!nums.length) return "";
     return nums.map((n) => `Dish #${n}`).join(" • ");
   }
 
@@ -619,17 +629,43 @@
 
       cat.items.forEach(([id, name, price]) => {
         const qty = cart[id] || 0;
-        const dishTag = getDishNumberTag(name);
+        const dishImgSrc = getDishImage(name);
+        const dishTag = getDishTagText(name);
 
         const card = document.createElement("div");
         card.className = "dish-price-card";
+        card.style.display = "flex";
+        card.style.alignItems = "center";
+        card.style.justifyContent = "space-between";
+        card.style.gap = "12px";
+
+        const leftWrap = document.createElement("div");
+        leftWrap.style.display = "flex";
+        leftWrap.style.alignItems = "center";
+        leftWrap.style.gap = "12px";
+
+        if (dishImgSrc) {
+          const thumb = document.createElement("img");
+          thumb.src = dishImgSrc;
+          thumb.alt = name;
+          thumb.loading = "lazy";
+          thumb.style.width = "64px";
+          thumb.style.height = "64px";
+          thumb.style.objectFit = "cover";
+          thumb.style.borderRadius = "10px";
+          thumb.style.flexShrink = "0";
+          thumb.onerror = function () {
+            this.remove();
+          };
+          leftWrap.appendChild(thumb);
+        }
 
         const info = document.createElement("div");
         info.className = "dish-info";
 
         const nameRow = document.createElement("div");
         nameRow.className = "veg-dish-name";
-        nameRow.innerHTML = `<span class="veg-dot" aria-hidden="true"></span><span>${name}</span>`;
+        nameRow.textContent = name;
 
         const priceEl = document.createElement("div");
         priceEl.className = "dish-price-tag";
@@ -637,14 +673,16 @@
 
         info.appendChild(nameRow);
         if (dishTag) {
-          const badge = document.createElement("div");
-          badge.style.fontSize = "0.78rem";
-          badge.style.fontWeight = "800";
-          badge.style.color = "#b45309";
-          badge.textContent = dishTag;
-          info.appendChild(badge);
+          const tagEl = document.createElement("div");
+          tagEl.style.fontSize = "0.75rem";
+          tagEl.style.fontWeight = "800";
+          tagEl.style.color = "#b45309";
+          tagEl.textContent = dishTag;
+          info.appendChild(tagEl);
         }
         info.appendChild(priceEl);
+
+        leftWrap.appendChild(info);
 
         const stepper = document.createElement("div");
         stepper.className = "qty-stepper";
@@ -671,7 +709,7 @@
         stepper.appendChild(countSpan);
         stepper.appendChild(plusBtn);
 
-        card.appendChild(info);
+        card.appendChild(leftWrap);
         card.appendChild(stepper);
         grid.appendChild(card);
       });
@@ -679,3 +717,115 @@
       block.appendChild(grid);
       container.appendChild(block);
     });
+  }
+
+  function renderPdf() {
+    const loc = getLoc();
+    const meta = OUTLET_META[loc];
+    const iframe = document.getElementById("menu-pdf-frame");
+    const link = document.getElementById("open-pdf-direct");
+    const label = document.getElementById("active-pdf-outlet");
+
+    if (iframe) iframe.src = meta.pdfFile;
+    if (link) link.href = meta.pdfFile;
+    if (label) label.textContent = `${meta.label} (${meta.menuNote})`;
+  }
+
+  function renderSummary() {
+    const loc = getLoc();
+    const { items, count, total } = getBreakdown(loc);
+    const barEl = document.getElementById("bar-order-summary");
+    if (barEl) {
+      barEl.innerHTML = `<strong>${loc}</strong> • ${count} item${count === 1 ? "" : "s"} • <strong>₹${total}</strong>`;
+    }
+
+    const detailEl = document.getElementById("selected-items-preview");
+    if (detailEl) {
+      if (!items.length) {
+        detailEl.innerHTML = `<p style="opacity:0.75;">No items added yet for <strong>${loc}</strong>.</p>`;
+      } else {
+        detailEl.innerHTML = items
+          .map((it) => {
+            const tag = getDishTagText(it.name);
+            const tagLabel = tag ? ` [${tag}]` : "";
+            return `<div style="padding:4px 0; border-bottom:1px solid #e6d8c5;">${it.qty}x <strong>${it.name}</strong>${tagLabel} — ₹${it.subtotal}</div>`;
+          })
+          .join("");
+      }
+    }
+  }
+
+  function buildMessage(opts) {
+    const loc = opts && opts.loc ? opts.loc : getLoc();
+    const { items, total } = getBreakdown(loc);
+    const customerName = (opts && opts.customerName) || "";
+    const customerAddress = (opts && opts.customerAddress) || "";
+    const paymentNote = (opts && opts.paymentNote) || "";
+
+    const lines = [`*New Order — Gupta Sandwich (${loc} Outlet)*`, ""];
+    if (items.length > 0) {
+      items.forEach((it) => {
+        const tag = getDishTagText(it.name);
+        const tagLabel = tag ? ` (${tag})` : "";
+        lines.push(`• ${it.qty}x ${it.name}${tagLabel} — ₹${it.subtotal}`);
+      });
+      lines.push("", `*Total Bill: ₹${total}*`);
+    } else {
+      lines.push("• (No items selected yet)");
+    }
+    if (paymentNote) lines.push(`Payment Method: ${paymentNote}`);
+    lines.push(`Customer Name: ${customerName}`);
+    lines.push(`Delivery Address / Pickup: ${customerAddress}`);
+    return lines.join("\n");
+  }
+
+  function sendWhatsApp(opts) {
+    const loc = opts && opts.loc ? opts.loc : getLoc();
+    const phone = OUTLET_META[loc].phone;
+    const text = encodeURIComponent(buildMessage(opts));
+    window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
+  }
+
+  function refreshAll() {
+    const loc = getLoc();
+    document.querySelectorAll("[data-select-location]").forEach((btn) => {
+      const match = btn.getAttribute("data-select-location") === loc;
+      btn.classList.toggle("active", match);
+      btn.setAttribute("aria-pressed", String(match));
+    });
+
+    const locLabel = document.getElementById("current-location-label");
+    if (locLabel) locLabel.textContent = loc;
+
+    renderDishes();
+    renderPdf();
+    renderSummary();
+  }
+
+  function bindLocationButtons() {
+    document.querySelectorAll("[data-select-location]").forEach((btn) => {
+      if (btn.dataset.boundLoc === "1") return;
+      btn.dataset.boundLoc = "1";
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetLoc = btn.getAttribute("data-select-location");
+        setLoc(targetLoc);
+      });
+    });
+  }
+
+  function init() {
+    bindLocationButtons();
+    refreshAll();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  window.getSelectedLocation = getLoc;
+  window.setSelectedLocation = setLoc;
+  window.sendWhatsAppOrder = sendWhatsApp;
+})();
