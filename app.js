@@ -5,21 +5,24 @@
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: ""
+      phone: "9920294267",
+      phones: ["9920294267", "7738602425"]
     },
     Kharghar: {
       label: "Kharghar",
       menuGroup: "kharghar",
       pdfFile: "assets/menu-kharghar.pdf",
       menuNote: "Nerul & Kharghar Menu",
-      phone: "9702942672"
+      phone: "9702942672",
+      phones: ["9702942672"]
     },
     Ulwe: {
       label: "Ulwe",
       menuGroup: "ulwe",
       pdfFile: "assets/menu-ulwe.pdf",
       menuNote: "Ulwe Menu",
-      phone: "9702942672"
+      phone: "9136464267",
+      phones: ["9136464267", "9136464268"]
     }
   };
 
